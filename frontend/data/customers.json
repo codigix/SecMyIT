@@ -52,7 +52,19 @@
     "city": "Bengaluru",
     "gstin": "29AAGCC5096P1Z1",
     "email": "accounts@cloudnest.example",
-    "defaultPaymentTermId": "pt-50-50"
+    "defaultPaymentTermId": "pt-50-50",
+    "contactPerson": "sanika",
+    "designation": "",
+    "phone": "",
+    "accountsEmail": "",
+    "pan": "",
+    "state": "",
+    "pincode": "",
+    "creditDays": 15,
+    "paymentTerms": "",
+    "status": "Active",
+    "notes": "",
+    "updatedAt": "2026-12-16T11:32:33.058Z"
   },
   {
     "id": "c-medicore",

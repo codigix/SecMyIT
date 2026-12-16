@@ -1,1 +1,21 @@
-[]
+[
+  {
+    "id": "6ba710f1-c9f6-4517-bdd5-e611644f77e2",
+    "code": "PUR-2026-0001",
+    "vendorName": "sanika mote",
+    "vendorGstin": "",
+    "billNo": "asd124",
+    "billDate": "2026-12-16",
+    "dueDate": "2027-01-15",
+    "category": "",
+    "description": "okk",
+    "amount": 230,
+    "taxPercent": 18,
+    "notes": "",
+    "taxAmount": 41.4,
+    "total": 271.4,
+    "payments": [],
+    "createdAt": "2026-12-16T11:33:27.610Z",
+    "updatedAt": "2026-12-16T11:33:27.610Z"
+  }
+]
