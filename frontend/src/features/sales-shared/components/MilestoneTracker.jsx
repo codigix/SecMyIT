@@ -7,7 +7,7 @@ import StatusBadge from './StatusBadge';
 
 /**
  * Billing milestones of a PO with their documents and the next action.
- * po: { id, currency, salesOrder }   milestones: ledger milestones from the API.
+ * po: { id, currency, status }   milestones: ledger milestones from the API.
  */
 export default function MilestoneTracker({ po, milestones, showActions = true }) {
   const navigate = useNavigate();

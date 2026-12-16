@@ -35,6 +35,5 @@ export function validatePiForm(v) {
   return e;
 }
 
-/** POs that can be billed now: confirmed sales order + at least one pending milestone. */
-export const billablePos = (pos) =>
-  pos.filter((po) => po.salesOrder?.status === 'Confirmed' && po.milestones.some((m) => m.stage === 'Pending'));
+/** Registered POs that can be billed now: submitted / in progress, with at least one pending milestone. */
+export const billablePos = (pos) => pos.filter((po) => po.permissions?.canRaisePi);

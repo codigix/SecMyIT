@@ -4,6 +4,7 @@ import { filterDocuments, paginate } from '../../common/utils/listQuery.js';
 import { round2, sumBy } from '../../common/utils/money.js';
 import { toBillTo } from '../customers/customer.model.js';
 import { customerService } from '../customers/customer.service.js';
+import { PO_STATUS } from '../purchase-orders/po.constants.js';
 import { purchaseOrderService } from '../purchase-orders/po.service.js';
 import { DOC_STATUS, isActive } from '../sales-workflow/workflow.constants.js';
 import { loadSalesData } from '../sales-workflow/workflow.data.js';
@@ -17,8 +18,10 @@ const EVENT = 'Proforma Invoice';
 async function fieldsFromMilestone(dto, data, selfId = null) {
   const po = data.pos.find((p) => p.id === dto.poId);
   if (!po) throw new ValidationError({ poId: 'Customer PO not found' });
-  const so = data.orders.find((o) => o.poId === po.id && o.status === DOC_STATUS.CONFIRMED);
-  if (!so) throw new ValidationError({ poId: 'Confirm a sales order for this PO first' });
+  // A registered (submitted) PO is billed directly — no sales order step.
+  if (po.status !== PO_STATUS.SUBMITTED) throw new ValidationError({ poId: 'Only a submitted (registered) customer PO can be billed' });
+  // Older POs may still have a sales order: keep the link on the PI when there is one.
+  const so = data.orders.find((o) => o.poId === po.id && isActive(o)) || null;
   const milestone = po.milestones.find((m) => m.id === dto.milestoneId);
   if (!milestone) throw new ValidationError({ milestoneId: 'Select a pending milestone' });
   const existing = data.pis.find((p) => p.milestoneId === milestone.id && isActive(p) && p.id !== selfId);
@@ -30,8 +33,8 @@ async function fieldsFromMilestone(dto, data, selfId = null) {
     poId: po.id,
     poCode: po.code,
     customerPoNumber: po.customerPoNumber,
-    salesOrderId: so.id,
-    soCode: so.code,
+    salesOrderId: so?.id || null,
+    soCode: so?.code || null,
     customerId: po.customerId,
     customerName: po.customerName,
     engagementName: po.engagementName,

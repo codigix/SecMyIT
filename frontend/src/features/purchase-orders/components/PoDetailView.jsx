@@ -8,7 +8,6 @@ import LinkedDocs from '../../sales-shared/components/LinkedDocs';
 import MilestoneTracker from '../../sales-shared/components/MilestoneTracker';
 import ProgressBar from '../../sales-shared/components/ProgressBar';
 import Timeline from '../../sales-shared/components/Timeline';
-import { SALES_PATHS } from '../../sales-shared/constants';
 
 /** Read-only body of the Customer PO page: details, milestones, items, money, chain, history. */
 export default function PoDetailView({ po }) {
@@ -55,10 +54,13 @@ export default function PoDetailView({ po }) {
           <Facts
             items={[
               { label: 'Customer Name', value: po.customerName },
-              { label: 'Customer PO Ref. No.', value: po.customerPoNumber },
+              { label: 'Customer PO Number', value: po.customerPoNumber },
+              { label: 'Customer Phone', value: po.customerPhone },
+              { label: 'Customer Email', value: po.customerEmail },
               { label: 'Engagement', value: po.engagementName },
               { label: 'Engagement Type', value: po.engagementType },
               { label: 'PO Date', value: formatDate(po.poDate) },
+              { label: 'PO Received Date', value: formatDate(po.receivedDate || po.poDate) },
               { label: 'Contract Period', value: `${formatDate(po.startDate || po.poDate)} → ${formatDate(po.deliveryDate)}` },
               { label: 'Payment Terms', value: po.paymentTermName },
               { label: 'Currency', value: po.currency },
@@ -85,7 +87,7 @@ export default function PoDetailView({ po }) {
           {po.notes && <p className="note-box">{po.notes}</p>}
         </Card>
 
-        <Card title="Items / Services" subtitle={breakup ? `${po.items.length} items · Product (A) ${money(sum('productCost'))} + OTC (B) ${money(sum('otcCost'))} + Support (C) ${money(sum('supportCost'))}` : `${po.items.length} service line(s)`} flush>
+        <Card title="Services" subtitle={breakup ? `${po.items.length} items · Product (A) ${money(sum('productCost'))} + OTC (B) ${money(sum('otcCost'))} + Support (C) ${money(sum('supportCost'))}` : `${po.items.length} service line(s)`} flush>
           <DataTable columns={itemColumns} rows={po.items} />
         </Card>
 
@@ -122,7 +124,6 @@ export default function PoDetailView({ po }) {
           <LinkedDocs
             items={[
               { icon: 'file', label: 'Customer PO', code: po.code, status: po.status },
-              { icon: 'cart', label: 'Sales Order', code: po.salesOrder?.code, to: po.salesOrder && `${SALES_PATHS.so}/${po.salesOrder.id}`, status: po.salesOrder?.status },
               { icon: 'receipt', label: 'Proforma Invoices', code: count((m) => m.pi) ? `${count((m) => m.pi)} of ${total} raised` : null },
               { icon: 'wallet', label: 'Payments', code: count((m) => m.received > 0) ? `${count((m) => m.balance === 0)} of ${total} fully paid` : null },
               { icon: 'tax', label: 'Sales Invoices', code: count((m) => m.invoice) ? `${count((m) => m.invoice)} of ${total} issued` : null },

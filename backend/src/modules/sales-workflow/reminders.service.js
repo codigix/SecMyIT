@@ -2,19 +2,18 @@ import { daysUntil, todayISO } from '../../common/utils/dates.js';
 import { sumBy } from '../../common/utils/money.js';
 import { PO_STATUS } from '../purchase-orders/po.constants.js';
 import { buildPoLedger } from './billing.ledger.js';
-import { DOC_STATUS, DUE_SOON_DAYS, MILESTONE_STAGE as STAGE } from './workflow.constants.js';
+import { DUE_SOON_DAYS, MILESTONE_STAGE as STAGE } from './workflow.constants.js';
 import { loadSalesData } from './workflow.data.js';
 
 /**
- * Reminder types (what the user should do next):
- *  order      – PO submitted but its sales order is missing / not confirmed
+ * Reminder types (what the user should do next) for every submitted (registered) PO:
  *  overdue    – milestone date passed without a PI, or PI payment date passed
  *  due        – PI to be raised within DUE_SOON_DAYS
  *  upcoming   – PI to be raised later
  *  awaiting   – PI raised / invoiced, payment not yet complete
  *  to-invoice – PI fully paid, sales invoice not raised yet
  */
-export const REMINDER_TYPES = ['overdue', 'due', 'to-invoice', 'awaiting', 'order', 'upcoming'];
+export const REMINDER_TYPES = ['overdue', 'due', 'to-invoice', 'awaiting', 'upcoming'];
 
 function remindersForPo(po, data, today) {
   const ledger = buildPoLedger(po, data, today);
@@ -25,24 +24,7 @@ function remindersForPo(po, data, today) {
     customerName: po.customerName,
     engagementName: po.engagementName,
     currency: po.currency,
-    salesOrderId: ledger.salesOrder?.id || null,
-    soCode: ledger.salesOrder?.code || null,
   };
-
-  if (!ledger.salesOrder || ledger.salesOrder.status === DOC_STATUS.DRAFT) {
-    const first = ledger.milestones[0];
-    return [{
-      ...base,
-      key: `${po.id}-order`,
-      type: 'order',
-      action: ledger.salesOrder ? 'confirm-order' : 'create-order',
-      milestone: first ? `${first.name} (${first.percent}%)` : '—',
-      amount: po.total,
-      dueDate: first?.dueDate || po.poDate,
-      daysLeft: daysUntil(first?.dueDate || po.poDate, today),
-    }];
-  }
-  if (ledger.salesOrder.status !== DOC_STATUS.CONFIRMED) return [];
 
   return ledger.milestones.flatMap((m) => {
     const entry = {
@@ -71,14 +53,18 @@ function remindersForPo(po, data, today) {
   });
 }
 
+/** Every reminder across registered POs, most urgent first. Shared with the dashboard. */
+export const collectReminders = (data, today) =>
+  data.pos
+    .filter((po) => po.status === PO_STATUS.SUBMITTED)
+    .flatMap((po) => remindersForPo(po, data, today))
+    .sort((a, b) => a.daysLeft - b.daysLeft);
+
 export const reminderService = {
   async list() {
     const data = await loadSalesData();
     const today = todayISO();
-    const items = data.pos
-      .filter((po) => po.status === PO_STATUS.SUBMITTED)
-      .flatMap((po) => remindersForPo(po, data, today))
-      .sort((a, b) => a.daysLeft - b.daysLeft);
+    const items = collectReminders(data, today);
 
     const summary = Object.fromEntries(
       REMINDER_TYPES.map((type) => {

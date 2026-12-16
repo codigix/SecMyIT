@@ -1,12 +1,17 @@
 import { withoutFileData } from '../../common/utils/attachment.js';
 import { buildPoLedger } from '../sales-workflow/billing.ledger.js';
-import { DOC_STATUS } from '../sales-workflow/workflow.constants.js';
+import { MILESTONE_STAGE } from '../sales-workflow/workflow.constants.js';
 import { PO_STATUS } from './po.constants.js';
 
-/** Stored status + sales order state → the status users see. */
+/**
+ * Stored status + billing state → the status users see.
+ * A submitted (registered) PO is billed directly: In Progress once a proforma exists,
+ * Completed when every milestone is invoiced and paid.
+ */
 function displayStatus(po, ledger) {
-  if (po.status !== PO_STATUS.SUBMITTED || !ledger.salesOrder) return po.status;
-  return ledger.salesOrder.status === DOC_STATUS.CLOSED ? PO_STATUS.COMPLETED : PO_STATUS.IN_PROGRESS;
+  if (po.status !== PO_STATUS.SUBMITTED) return po.status;
+  if (ledger.completed) return PO_STATUS.COMPLETED;
+  return ledger.hasBilling ? PO_STATUS.IN_PROGRESS : PO_STATUS.SUBMITTED;
 }
 
 /**
@@ -34,9 +39,9 @@ export function presentPurchaseOrder(po, data, today, { full = false } = {}) {
     permissions: {
       canEdit: open && !ledger.hasBilling,
       canSubmit: po.status === PO_STATUS.DRAFT,
-      canCreateOrder: po.status === PO_STATUS.SUBMITTED && !ledger.salesOrder,
+      canRaisePi: billable && ledger.milestones.some((m) => m.stage === MILESTONE_STAGE.PENDING),
       canCancel: open && !ledger.hasBilling,
-      canDelete: !ledger.salesOrder && !ledger.hasBilling,
+      canDelete: !ledger.hasBilling,
     },
   };
 }

@@ -1,6 +1,6 @@
 import Button from '../../../components/ui/Button';
 import Drawer from '../../../components/ui/Drawer';
-import { Field, FormGrid, SelectInput, TextArea, TextInput } from '../../../components/ui/FormControls';
+import { FormGrid, SelectInput, TextArea, TextInput } from '../../../components/ui/FormControls';
 import { useForm } from '../../../hooks/useForm';
 import { formatCurrency } from '../../../utils/format';
 import { ENGAGEMENT_TYPES, SERVICE_UNITS, TAX_RATES } from '../../purchase-orders/constants';
@@ -52,21 +52,24 @@ export default function ServiceFormDrawer({ service, categories, defaultCategory
 
         <FormGrid cols={2}>
           <TextInput label="Service / Product Name" required span={2} placeholder={product ? 'e.g. Privileged Access Management (PAM)' : 'e.g. Web Application VAPT'} {...text('name')} />
-          <Field label="Category / Practice Area" required error={errors.category} hint="Pick one or type a new category">
-            <input className="control" list="svc-categories" placeholder="e.g. Cybersecurity Services" value={values.category} onChange={(e) => setField('category', e.target.value)} />
-            <datalist id="svc-categories">
-              {categories.map((c) => <option key={c} value={c} />)}
-            </datalist>
-          </Field>
+          <SelectInput
+            label="Category / Practice Area"
+            required
+            creatable
+            hint="Pick one or type a new category"
+            placeholder="Search or type, e.g. Cybersecurity Services"
+            options={options(categories)}
+            {...text('category')}
+          />
           {product ? (
             <TextInput label="OEM / Brand" placeholder="e.g. Sectona PAM, ManageEngine…" {...text('oem')} />
           ) : (
             <span />
           )}
-          <SelectInput label="Engagement / Billing" required options={options(ENGAGEMENT_TYPES)} {...text('billing')} />
-          <SelectInput label="Unit" required options={options(SERVICE_UNITS)} {...text('unit')} />
+          <SelectInput label="Engagement / Billing" required creatable options={options(ENGAGEMENT_TYPES)} {...text('billing')} />
+          <SelectInput label="Unit" required creatable options={options(SERVICE_UNITS)} {...text('unit')} />
           <TextInput label="SAC Code" required inputMode="numeric" maxLength={6} hint="997331 licences · 998313 consulting · 998316 managed · 999293 training" {...text('sac')} />
-          <SelectInput label="GST" options={TAX_RATES.map((t) => ({ value: t, label: `${t}%` }))} {...text('taxPercent')} />
+          <SelectInput label="GST %" creatable options={TAX_RATES.map((t) => ({ value: t, label: `${t}%` }))} {...text('taxPercent')} />
         </FormGrid>
 
         <div className="fsection__title">

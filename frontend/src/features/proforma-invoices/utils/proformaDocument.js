@@ -18,7 +18,6 @@ export const toProformaDocument = (pi) => ({
     { label: 'Customer PO No.', value: pi.customerPoNumber },
     { label: 'Engagement', value: pi.engagementName },
     { label: 'Our PO Ref', value: pi.poCode },
-    { label: 'Sales Order', value: pi.soCode },
     { label: 'Milestone', value: `${pi.milestoneName} (${pi.milestonePercent}%)` },
   ],
   columns: MILESTONE_COLUMNS,

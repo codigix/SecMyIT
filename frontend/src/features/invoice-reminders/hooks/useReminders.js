@@ -12,7 +12,7 @@ export function useReminders() {
     const q = search.trim().toLowerCase();
     return (result.data?.items || [])
       .filter((r) => !type || r.type === type)
-      .filter((r) => !q || [r.customerName, r.poCode, r.customerPoNumber, r.milestone, r.soCode, r.piCode].some((f) => f?.toLowerCase().includes(q)));
+      .filter((r) => !q || [r.customerName, r.poCode, r.customerPoNumber, r.milestone, r.piCode].some((f) => f?.toLowerCase().includes(q)));
   }, [result.data, type, search]);
 
   return { ...result, summary: result.data?.summary, items, type, setType, search, setSearch };

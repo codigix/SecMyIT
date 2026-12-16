@@ -1,10 +1,10 @@
 import { useMemo, useState } from 'react';
 import { MAX_MILESTONES } from '../constants';
 import { calculateTotals } from '../utils/poCalculations';
-import { emptyItem, emptyMilestone, formToPayload, instalmentRows, itemFromService, milestonesFromTerm, validatePoForm } from '../utils/poFormMapper';
+import { emptyItem, emptyMilestone, formToPayload, instalmentRows, itemFromService, validatePoForm } from '../utils/poFormMapper';
 
 /** All form state + rules for the Customer PO drawer. Components only render. */
-export function usePoForm(initialValues, { customers, paymentTerms, services = [] }) {
+export function usePoForm(initialValues, { customers = [], services = [] }) {
   const [values, setValues] = useState(initialValues);
   const [errors, setErrors] = useState({});
   const totals = useMemo(() => calculateTotals(values), [values]);
@@ -15,19 +15,16 @@ export function usePoForm(initialValues, { customers, paymentTerms, services = [
     clearError(name);
   };
 
-  /** A term with a milestone template fills the schedule as percentages; "custom" terms keep what is there. */
-  const selectPaymentTerm = (termId) => {
-    const term = paymentTerms.find((t) => t.id === termId);
-    const template = term?.milestones?.length ? milestonesFromTerm(term, values.startDate || values.poDate) : null;
-    setValues((v) => (template ? { ...v, paymentTermId: termId, milestoneBasis: 'percent', milestones: template } : { ...v, paymentTermId: termId }));
-    clearError('paymentTermId');
-    clearError('milestones');
-  };
-
+  /** Picking a customer pre-fills the email from the customer master (still editable); a typed email is kept. */
   const selectCustomer = (customerId) => {
-    setField('customerId', customerId);
     const customer = customers.find((c) => c.id === customerId);
-    if (customer?.defaultPaymentTermId && !values.paymentTermId) selectPaymentTerm(customer.defaultPaymentTermId);
+    setValues((v) => {
+      const previousEmail = customers.find((c) => c.id === v.customerId)?.email || '';
+      const untouched = !v.customerEmail || v.customerEmail === previousEmail;
+      return { ...v, customerId, customerEmail: untouched ? customer?.email || '' : v.customerEmail };
+    });
+    clearError('customerId');
+    clearError('customerEmail');
   };
 
   const listOps = (key, factory, max = Infinity) => ({
@@ -89,15 +86,9 @@ export function usePoForm(initialValues, { customers, paymentTerms, services = [
     return true;
   };
 
-  const resetMilestonesFromTerm = () => {
-    const term = paymentTerms.find((t) => t.id === values.paymentTermId);
-    if (term?.milestones?.length) setValues((v) => ({ ...v, milestoneBasis: 'percent', milestones: milestonesFromTerm(term, v.startDate || v.poDate) }));
-    clearError('milestones');
-  };
-
   /** Returns { payload, errors }. payload is null when invalid (errors are then shown). */
   const validate = (action) => {
-    const next = validatePoForm(values, totals);
+    const next = validatePoForm(values, totals, action);
     setErrors(next);
     return { errors: next, payload: Object.keys(next).length ? null : formToPayload(values, action) };
   };
@@ -109,7 +100,6 @@ export function usePoForm(initialValues, { customers, paymentTerms, services = [
     setErrors,
     setField,
     selectCustomer,
-    selectPaymentTerm,
     selectService,
     updateItem: items.update,
     addItem: items.add,
@@ -120,8 +110,6 @@ export function usePoForm(initialValues, { customers, paymentTerms, services = [
     clearMilestones: () => setValues((v) => ({ ...v, milestones: [] })),
     setMilestoneBasis,
     addInstalments,
-    resetMilestonesFromTerm,
-    canUseTemplate: Boolean(paymentTerms.find((t) => t.id === values.paymentTermId)?.milestones?.length),
     validate,
   };
 }

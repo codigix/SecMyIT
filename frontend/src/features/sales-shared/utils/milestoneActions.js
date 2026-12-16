@@ -4,9 +4,9 @@ import { SALES_PATHS } from '../constants';
  * The next step for a billing milestone, as a link into the right form with
  * everything pre-selected. Returns null when nothing is pending.
  */
-export function nextMilestoneAction(po, m, salesOrder = po?.salesOrder) {
-  if (!salesOrder || salesOrder.status === 'Draft') return null;
-  if (salesOrder.status !== 'Confirmed') return null;
+export function nextMilestoneAction(po, m) {
+  // Only a registered (submitted / in-progress) PO is billed.
+  if (!['Submitted', 'In Progress'].includes(po?.status)) return null;
   switch (m.stage) {
     case 'Pending':
       return { label: 'Raise PI', icon: 'receipt', to: `${SALES_PATHS.pi}/new?poId=${po.id}&milestoneId=${m.id}` };
@@ -26,10 +26,6 @@ export function nextMilestoneAction(po, m, salesOrder = po?.salesOrder) {
 /** Same for a reminder row coming from /invoice-reminders. */
 export function reminderAction(r) {
   switch (r.action) {
-    case 'create-order':
-      return { label: 'Create SO', icon: 'cart', to: `${SALES_PATHS.so}/new?poId=${r.poId}` };
-    case 'confirm-order':
-      return { label: 'Confirm SO', icon: 'check', to: `${SALES_PATHS.so}/${r.salesOrderId}` };
     case 'raise-pi':
       return { label: 'Create PI', icon: 'receipt', to: `${SALES_PATHS.pi}/new?poId=${r.poId}&milestoneId=${r.milestoneId}` };
     case 'submit-pi':

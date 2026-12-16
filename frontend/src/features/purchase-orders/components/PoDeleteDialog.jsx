@@ -5,7 +5,7 @@ export default function PoDeleteDialog({ po, busy, onConfirm, onCancel }) {
     <ConfirmDialog
       open
       title="Delete customer PO?"
-      message={`${po.code} (${po.customerName} · ${po.customerPoNumber}) and its history will be permanently removed.`}
+      message={`${po.code} (${[po.customerName, po.customerPoNumber].filter(Boolean).join(' · ')}) and its history will be permanently removed.`}
       confirmLabel="Delete"
       loading={busy}
       onConfirm={() => onConfirm(po.id)}

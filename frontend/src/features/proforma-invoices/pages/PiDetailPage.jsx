@@ -46,7 +46,7 @@ export default function PiDetailPage() {
       step="pi"
       section={{ label: 'Proforma Invoice', to: SALES_PATHS.pi }}
       doc={pi}
-      description={`${pi.customerName} · ${pi.milestoneName} (${pi.milestonePercent}%) · ${pi.soCode}`}
+      description={`${pi.customerName} · ${pi.milestoneName} (${pi.milestonePercent}%) · ${pi.poCode}`}
       banner={nextStep(pi, can, submit)}
       actions={
         <>
@@ -78,7 +78,6 @@ export default function PiDetailPage() {
             <LinkedDocs
               items={[
                 { icon: 'file', label: 'Customer PO', code: pi.poCode, to: `${SALES_PATHS.po}/${pi.poId}` },
-                { icon: 'cart', label: 'Sales Order', code: pi.soCode, to: `${SALES_PATHS.so}/${pi.salesOrderId}` },
                 { icon: 'receipt', label: 'Proforma Invoice', code: pi.code, status: pi.status },
                 { icon: 'wallet', label: 'Payment', code: pi.receivedAmount > 0 ? money(pi.receivedAmount) : null, status: pi.paymentStatus },
                 { icon: 'tax', label: 'Sales Invoice', code: pi.salesInvoice?.code, to: pi.salesInvoice && `${SALES_PATHS.invoice}/${pi.salesInvoice.id}`, status: pi.salesInvoice?.status },

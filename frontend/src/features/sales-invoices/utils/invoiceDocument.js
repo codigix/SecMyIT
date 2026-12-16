@@ -17,7 +17,6 @@ export const toInvoiceDocument = (inv) => ({
   refs: [
     { label: 'Customer PO No.', value: inv.customerPoNumber },
     { label: 'Engagement', value: inv.engagementName },
-    { label: 'Sales Order', value: inv.soCode },
     { label: 'Proforma Invoice', value: inv.piCode },
     { label: 'Milestone', value: `${inv.milestoneName} (${inv.milestonePercent}%)` },
   ],

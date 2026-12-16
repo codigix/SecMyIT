@@ -1,0 +1,74 @@
+.rpop__summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.rpop__pill {
+  padding: 4px 12px;
+  border-radius: 99px;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.rpop__pill--overdue { background: var(--coral-soft); color: #c23434; }
+.rpop__pill--due { background: var(--orange-soft); color: #a8610a; }
+.rpop__pill--to-invoice { background: var(--purple-soft); color: #4b3cc0; }
+
+.rpop {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.rpop__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+}
+.rpop__item.is-new {
+  border-color: var(--primary-light);
+  background: var(--primary-soft);
+}
+.rpop__main {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+.rpop__top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.rpop__main small {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+.rpop__new {
+  padding: 1px 8px;
+  border-radius: 99px;
+  background: var(--primary);
+  color: #fff;
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.rpop__side {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}
+.rpop__more {
+  margin-top: 10px;
+  font-size: 12.5px;
+  color: var(--text-muted);
+}

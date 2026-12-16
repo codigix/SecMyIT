@@ -1,11 +1,16 @@
 import { randomUUID } from 'node:crypto';
 import { parseAttachment } from '../../common/utils/attachment.js';
+import { addDays, todayISO } from '../../common/utils/dates.js';
 import { round2 } from '../../common/utils/money.js';
 import { Validator, clean, isNonEmptyString, isValidDate, pickAction, toNumber } from '../../common/utils/validation.js';
 import { lineTaxable } from './po.calculations.js';
-import { AMOUNT_TOLERANCE, CURRENCIES, ENGAGEMENT_TYPES, MAX_MILESTONES, MILESTONE_BASIS, PRICING_MODE } from './po.constants.js';
+import { AMOUNT_TOLERANCE, CURRENCIES, MAX_MILESTONES, MILESTONE_BASIS, PRICING_MODE } from './po.constants.js';
 
-const pickEnum = (value, enumObj, fallback) => (Object.values(enumObj).includes(value) ? value : fallback);
+/** Digits with optional +, spaces, dashes, brackets; 7–15 digits in total. */
+const PHONE_RE = /^\+?[\d\s\-()]{7,20}$/;
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+const pickEnum =(value, enumObj, fallback) => (Object.values(enumObj).includes(value) ? value : fallback);
 
 function normalizeItems(rawItems, pricingMode, v) {
   if (!Array.isArray(rawItems) || rawItems.length === 0) {
@@ -88,14 +93,17 @@ export function parsePurchaseOrderDto(body = {}) {
     subject: clean(body.subject),
     references: clean(body.references),
     customerContact: clean(body.customerContact),
+    customerPhone: clean(body.customerPhone),
+    customerEmail: clean(body.customerEmail),
     poDate: clean(body.poDate),
+    receivedDate: clean(body.receivedDate),
     validityDate: clean(body.validityDate),
     startDate: clean(body.startDate),
     deliveryDate: clean(body.deliveryDate),
     currency: clean(body.currency) || 'INR',
     pricingMode,
     items,
-    paymentTermId: clean(body.paymentTermId),
+    paymentTermName: clean(body.paymentTermName),
     milestoneBasis,
     milestones: normalizeMilestones(body.milestones, { basis: milestoneBasis, subtotal }, v),
     terms: clean(body.terms),
@@ -106,10 +114,21 @@ export function parsePurchaseOrderDto(body = {}) {
   };
 
   v.check(dto.customerId, 'customerId', 'Select a customer');
-  v.check(isNonEmptyString(dto.customerPoNumber), 'customerPoNumber', 'Customer PO number is required');
   v.check(isNonEmptyString(dto.engagementName), 'engagementName', 'Engagement / project name is required');
-  v.check(ENGAGEMENT_TYPES.includes(dto.engagementType), 'engagementType', 'Select the engagement type');
+  // Pick from ENGAGEMENT_TYPES or type your own.
+  v.check(isNonEmptyString(dto.engagementType), 'engagementType', 'Select or type the engagement type');
   v.check(isValidDate(dto.poDate), 'poDate', 'Valid PO date is required');
+  v.check(isNonEmptyString(dto.customerPoNumber), 'customerPoNumber', 'Customer PO number is required');
+  v.check(isValidDate(dto.receivedDate), 'receivedDate', 'Valid PO received date is required');
+  if (isValidDate(dto.receivedDate)) {
+    if (isValidDate(dto.poDate)) v.check(dto.receivedDate >= dto.poDate, 'receivedDate', 'Received date cannot be before the PO date');
+    // +1 day: the browser's local "today" (e.g. IST) can be ahead of the server's UTC date.
+    v.check(dto.receivedDate <= addDays(todayISO(), 1), 'receivedDate', 'Received date cannot be in the future');
+  }
+  // Drafts may wait for the PDF; submitting a PO needs the original customer PO.
+  v.check(dto.action !== 'submit' || Boolean(dto.attachment), 'attachment', 'Upload the original customer PO to submit');
+  v.check(!dto.customerPhone || PHONE_RE.test(dto.customerPhone), 'customerPhone', 'Enter a valid phone number');
+  v.check(!dto.customerEmail || EMAIL_RE.test(dto.customerEmail), 'customerEmail', 'Enter a valid email address');
   v.check(!dto.validityDate || isValidDate(dto.validityDate), 'validityDate', 'Enter a valid date');
   v.check(isValidDate(dto.startDate), 'startDate', 'Valid start date is required');
   v.check(isValidDate(dto.deliveryDate), 'deliveryDate', 'Valid end date is required');
@@ -121,7 +140,7 @@ export function parsePurchaseOrderDto(body = {}) {
   }
   v.check(items.length === 0 || subtotal > 0, 'items', 'The PO value must be greater than 0');
   v.check(CURRENCIES.includes(dto.currency), 'currency', 'Unsupported currency');
-  v.check(dto.paymentTermId, 'paymentTermId', 'Select payment terms');
+  v.check(isNonEmptyString(dto.paymentTermName), 'paymentTermName', 'Payment terms are required');
 
   v.throwIfInvalid();
   return dto;

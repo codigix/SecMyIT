@@ -40,15 +40,14 @@ export default function PoDetailPage() {
         breadcrumbs={[{ label: 'Accounts' }, { label: 'Customer PO', to: SALES_PATHS.po }, { label: po.code }]}
         title={po.code}
         badge={<StatusBadge status={po.status} />}
-        description={`${po.customerName} · Customer PO ${po.customerPoNumber}`}
+        description={po.customerPoNumber ? `${po.customerName} · Customer PO ${po.customerPoNumber}` : po.customerName}
         actions={
           <>
             {can.canDelete && <Button variant="ghost" icon="trash" onClick={() => setDialog('delete')}>Delete</Button>}
             {can.canCancel && <Button variant="ghost" icon="close" onClick={() => setDialog('cancel')}>Cancel PO</Button>}
             {can.canEdit && <Button icon="edit" onClick={() => navigate(`${SALES_PATHS.po}/${po.id}/edit`, { state: { from: here } })}>Edit</Button>}
             {can.canSubmit && <Button variant="primary" icon="check" loading={busy} onClick={submit}>Submit PO</Button>}
-            {can.canCreateOrder && <Button variant="primary" icon="cart" onClick={() => navigate(`${SALES_PATHS.so}/new?poId=${po.id}`)}>Create Sales Order</Button>}
-            {po.salesOrder && <Button icon="cart" onClick={() => navigate(`${SALES_PATHS.so}/${po.salesOrder.id}`)}>View Sales Order</Button>}
+            {can.canRaisePi && <Button variant="primary" icon="receipt" onClick={() => navigate(`${SALES_PATHS.pi}/new?poId=${po.id}`)}>Create Proforma Invoice</Button>}
           </>
         }
       />

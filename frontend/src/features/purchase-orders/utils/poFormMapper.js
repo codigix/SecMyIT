@@ -7,7 +7,7 @@ const nextKey = (prefix) => `${prefix}-${Date.now()}-${seq++}`;
 const round2 = (n) => Math.round((n + Number.EPSILON) * 100) / 100;
 
 const ITEM_FIELDS = ['serviceId', 'category', 'description', 'oem', 'coverage', 'sac', 'quantity', 'unit', 'termYears', 'unitPrice', ...BREAKUP_KEYS, 'taxPercent'];
-const HEADER_FIELDS = ['customerId', 'customerPoNumber', 'engagementName', 'engagementType', 'subject', 'references', 'customerContact', 'poDate', 'validityDate', 'startDate', 'deliveryDate', 'currency', 'paymentTermId', 'terms', 'notes'];
+const HEADER_FIELDS = ['customerId', 'customerPoNumber', 'engagementName', 'engagementType', 'subject', 'references', 'customerContact', 'customerPhone', 'customerEmail', 'poDate', 'receivedDate', 'validityDate', 'startDate', 'deliveryDate', 'currency', 'paymentTermName', 'terms', 'notes'];
 
 export const emptyItem = () => ({
   _key: nextKey('line'),
@@ -56,10 +56,6 @@ export const itemFromService = (service, pricingMode, termYears = 3) => {
 
 export const emptyMilestone = (name = '', percent = '', dueDate = '', taxableAmount = '') => ({ _key: nextKey('ms'), name, percent, taxableAmount, dueDate });
 
-/** Payment term template → milestone rows dated from the start date. */
-export const milestonesFromTerm = (term, fromDate) =>
-  (term?.milestones || []).map((m) => emptyMilestone(m.name, m.percent, addDaysISO(fromDate || todayISO(), m.dueDays)));
-
 const addMonthsISO = (iso, months) => {
   const d = new Date(`${iso}T00:00:00Z`);
   d.setUTCMonth(d.getUTCMonth() + months);
@@ -88,14 +84,17 @@ export const emptyPoForm = () => {
     subject: '',
     references: '',
     customerContact: '',
+    customerPhone: '',
+    customerEmail: '',
     poDate,
+    receivedDate: poDate,
     validityDate: addDaysISO(poDate, PO_VALIDITY_DAYS),
     startDate: poDate,
     deliveryDate: '',
     currency: 'INR',
     pricingMode: 'breakup',
     items: [emptyItem()],
-    paymentTermId: '',
+    paymentTermName: '',
     milestoneBasis: 'amount',
     milestones: [],
     terms: DEFAULT_TERMS,
@@ -107,6 +106,8 @@ export const emptyPoForm = () => {
 export const poToForm = (po) => ({
   ...Object.fromEntries(HEADER_FIELDS.map((f) => [f, po[f] ?? ''])),
   startDate: po.startDate || po.poDate,
+  // POs saved before "PO Received Date" existed default to their PO date.
+  receivedDate: po.receivedDate || po.poDate,
   pricingMode: po.pricingMode || 'rate',
   milestoneBasis: po.milestoneBasis || 'percent',
   items: po.items.map((i) => ({ _key: i.id, id: i.id, ...Object.fromEntries(ITEM_FIELDS.map((f) => [f, i[f] ?? ''])) })),
@@ -125,19 +126,25 @@ export const formToPayload = (values, action) => ({
 });
 
 /** Mirrors backend rules so users get instant feedback; the server remains the authority. */
-export function validatePoForm(v, totals) {
+export function validatePoForm(v, totals, action) {
   const e = {};
   const breakup = v.pricingMode === 'breakup';
   if (!v.customerId) e.customerId = 'Select a customer';
   if (!v.customerPoNumber.trim()) e.customerPoNumber = 'Customer PO number is required';
+  if (!v.receivedDate) e.receivedDate = 'PO received date is required';
+  else if (v.poDate && v.receivedDate < v.poDate) e.receivedDate = 'Cannot be before the PO date';
+  else if (v.receivedDate > todayISO()) e.receivedDate = 'Cannot be in the future';
+  if (action === 'submit' && !v.attachment) e.attachment = 'Upload the original customer PO to submit';
   if (!v.engagementName.trim()) e.engagementName = 'Engagement / project name is required';
   if (!v.engagementType) e.engagementType = 'Select the engagement type';
   if (!v.poDate) e.poDate = 'PO date is required';
+  if (v.customerPhone.trim() && !/^\+?[\d\s\-()]{7,20}$/.test(v.customerPhone.trim())) e.customerPhone = 'Enter a valid phone number';
+  if (v.customerEmail.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.customerEmail.trim())) e.customerEmail = 'Enter a valid email address';
   if (v.validityDate && v.poDate && v.validityDate < v.poDate) e.validityDate = 'Cannot be before the PO date';
   if (!v.startDate) e.startDate = 'Start date is required';
   if (!v.deliveryDate) e.deliveryDate = 'End date is required';
   else if (v.startDate && v.deliveryDate < v.startDate) e.deliveryDate = 'Cannot be before the start date';
-  if (!v.paymentTermId) e.paymentTermId = 'Select payment terms';
+  if (!v.paymentTermName.trim()) e.paymentTermName = 'Payment terms are required';
   v.items.forEach((item, i) => {
     const at = (f) => `items.${i}.${f}`;
     if (!item.description.trim()) e[at('description')] = 'Required';
@@ -169,13 +176,13 @@ export function validatePoForm(v, totals) {
   return e;
 }
 
-const ENGAGEMENT_FIELDS = ['engagementName', 'engagementType', 'startDate', 'deliveryDate', 'validityDate', 'paymentTermId', 'customerContact'];
+const ENGAGEMENT_FIELDS = ['engagementName', 'engagementType', 'startDate', 'deliveryDate', 'validityDate', 'paymentTermName', 'customerContact'];
 
 /** Which form section holds a field, so a failed save scrolls to the problem. */
 export function sectionOfField(field) {
   if (field.startsWith('milestones')) return 'milestones';
   if (field.startsWith('items')) return 'items';
-  if (field === 'terms' || field === 'attachment') return 'terms';
+  if (field === 'terms') return 'terms';
   if (ENGAGEMENT_FIELDS.includes(field)) return 'engagement';
   return 'letter';
 }

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import Button from '../../../components/ui/Button';
+import Combobox from '../../../components/ui/Combobox';
 import Icon from '../../../components/ui/Icon';
 import { formatCurrency } from '../../../utils/format';
 import { INSTALMENT_EVERY, MAX_MILESTONES, MILESTONE_BASES } from '../constants';
@@ -10,7 +11,7 @@ import { INSTALMENT_EVERY, MAX_MILESTONES, MILESTONE_BASES } from '../constants'
  * ₹1,71,083.33 quarterly for 3 years"); percentages suit template terms (50 / 30 / 20).
  */
 export default function PoMilestonesEditor({ form }) {
-  const { values, errors, totals, setMilestoneBasis, updateMilestone, addMilestone, removeMilestone, clearMilestones, addInstalments, resetMilestonesFromTerm, canUseTemplate } = form;
+  const { values, errors, totals, setMilestoneBasis, updateMilestone, addMilestone, removeMilestone, clearMilestones, addInstalments } = form;
   const [plan, setPlan] = useState({ label: 'Quarterly support in advance –', count: 12, everyMonths: 3, firstDue: values.startDate });
   const money = (v) => formatCurrency(v, values.currency);
   const byAmount = values.milestoneBasis === 'amount';
@@ -34,7 +35,6 @@ export default function PoMilestonesEditor({ form }) {
               </button>
             ))}
           </div>
-          {canUseTemplate && <Button size="sm" variant="ghost" icon="refresh" onClick={resetMilestonesFromTerm}>From terms</Button>}
           {values.milestones.length > 0 && <Button size="sm" variant="ghost" icon="trash" onClick={clearMilestones}>Clear</Button>}
           <Button size="sm" variant="primary" icon="plus" disabled={full} onClick={addMilestone}>Add Milestone</Button>
         </div>
@@ -66,9 +66,9 @@ export default function PoMilestonesEditor({ form }) {
         </label>
         <label className="ms-tools__field">
           Every
-          <select className="control" value={plan.everyMonths} onChange={(e) => setPlan({ ...plan, everyMonths: e.target.value })}>
-            {INSTALMENT_EVERY.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
-          </select>
+          <div className="ms-tools__every">
+            <Combobox value={plan.everyMonths} onChange={(e) => setPlan({ ...plan, everyMonths: e.target.value })} minListWidth={160} options={INSTALMENT_EVERY} aria-label="Every" />
+          </div>
         </label>
         <label className="ms-tools__field">
           First due

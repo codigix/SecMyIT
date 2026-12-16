@@ -15,7 +15,7 @@ export default function PaymentTable({ list, handlers, onCreate }) {
     { key: 'code', header: 'Receipt Number', render: (r) => <DocRef code={r.code} sub={r.paymentType} /> },
     { key: 'receiptDate', header: 'Receipt Date', render: (r) => formatDate(r.receiptDate) },
     { key: 'customerName', header: 'Customer Name', className: 'wrap', render: (r) => <PartyCell name={r.customerName} engagement={r.engagementName} /> },
-    { key: 'customerPoNumber', header: 'Customer PO No.', render: (r) => <DocRef code={r.customerPoNumber} sub={r.poCode} to={`${SALES_PATHS.po}/${r.poId}`} /> },
+    { key: 'customerPoNumber', header: 'Customer PO No.', render: (r) => <DocRef code={r.customerPoNumber || r.poCode} sub={r.customerPoNumber && r.poCode} to={`${SALES_PATHS.po}/${r.poId}`} /> },
     { key: 'piCode', header: 'Proforma Invoice', render: (r) => <DocRef code={r.piCode} sub={r.milestoneName} to={`${SALES_PATHS.pi}/${r.piId}`} /> },
     { key: 'invoiceAmount', header: 'Invoice Amount', align: 'right', render: (r) => money(r, r.invoiceAmount) },
     { key: 'amount', header: 'Received', align: 'right', render: (r) => <strong className="is-positive">{money(r, r.amount)}</strong> },

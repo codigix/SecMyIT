@@ -1,49 +1,59 @@
 import Button from '../../../components/ui/Button';
 import EmptyState from '../../../components/ui/EmptyState';
+import { formatDate } from '../../../utils/format';
+import '../../sales-shared/sales.css';
+import AccountKpis from '../components/AccountKpis';
 import ActivityCard from '../components/ActivityCard';
-import CustomerDonutCard from '../components/CustomerDonutCard';
-import DashboardKpis from '../components/DashboardKpis';
-import DateRangeSelect from '../components/DateRangeSelect';
-import PaymentStatusCard from '../components/PaymentStatusCard';
+import AlertsCard from '../components/AlertsCard';
+import FyTrendCard from '../components/FyTrendCard';
+import PoBillingCard from '../components/PoBillingCard';
 import QuickActionsCard from '../components/QuickActionsCard';
-import TrendCard from '../components/TrendCard';
-import UpcomingDeliveriesCard from '../components/UpcomingDeliveriesCard';
+import WorkflowCard from '../components/WorkflowCard';
 import { useDashboard } from '../hooks/useDashboard';
 import { greeting } from '../utils/dashboardFormat';
 import '../dashboard.css';
 
-/** Home page. Every widget receives a slice of one /dashboard response. */
+/**
+ * Account Dashboard: financial position, invoice status, payment tracking and
+ * PO-wise billing, all as of today. Every widget reads one /dashboard response.
+ */
 export default function DashboardPage() {
-  const { days, setDays, data, loading, error, reload } = useDashboard();
+  const { data, loading, error, reload } = useDashboard();
 
   return (
     <div className={`dash ${loading && data ? 'dash--refreshing' : ''}`}>
       <header className="dash__head">
         <div>
-          <h1>{greeting()}, Accounts Team 👋</h1>
-          <p>Here’s what’s happening with your purchase orders today.</p>
+          <h1>Account Dashboard</h1>
+          <p>{greeting()}, Accounts Team. Company financial position, invoices, payments and PO-wise billing.</p>
         </div>
-        <DateRangeSelect days={days} range={data?.range} onChange={setDays} />
+        <div className="dash__asof">
+          {data && (
+            <span>
+              As of <b>{formatDate(data.today)}</b> · {data.financialYear.label}
+            </span>
+          )}
+          <Button icon="refresh" loading={loading && Boolean(data)} onClick={reload}>Refresh</Button>
+        </div>
       </header>
 
       {error && !data ? (
-        <EmptyState
-          icon="alert"
-          title="Could not load the dashboard"
-          message={error}
-          action={<Button icon="refresh" onClick={reload}>Retry</Button>}
-        />
+        <EmptyState icon="alert" title="Could not load the dashboard" message={error} action={<Button icon="refresh" onClick={reload}>Retry</Button>} />
       ) : (
         <>
-          <DashboardKpis kpis={data?.kpis} />
+          <AccountKpis kpis={data?.kpis} />
+          <WorkflowCard pipeline={data?.pipeline} />
 
           <div className="dash-layout">
-            <div className="dash-area dash-area--trend"><TrendCard trend={data?.trend} /></div>
-            <div className="dash-area dash-area--donut"><CustomerDonutCard byCustomer={data?.byCustomer} /></div>
-            <div className="dash-area dash-area--quick"><QuickActionsCard /></div>
-            <div className="dash-area dash-area--deliveries"><UpcomingDeliveriesCard deliveries={data?.upcomingDeliveries} /></div>
-            <div className="dash-area dash-area--payment"><PaymentStatusCard paymentStatus={data?.paymentStatus} /></div>
-            <div className="dash-area dash-area--activity"><ActivityCard activities={data?.recentActivities} /></div>
+            <div className="dash-area dash-area--alerts"><AlertsCard alerts={data?.alerts} payableAlerts={data?.payableAlerts || []} /></div>
+            <div className="dash-area dash-area--trend"><FyTrendCard trend={data?.trend} fy={data?.financialYear} /></div>
+          </div>
+
+          <PoBillingCard rows={data?.poBilling} />
+
+          <div className="dash-layout dash-layout--bottom">
+            <div className="dash-area"><QuickActionsCard /></div>
+            <div className="dash-area"><ActivityCard activities={data?.recentActivities} /></div>
           </div>
         </>
       )}

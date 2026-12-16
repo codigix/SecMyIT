@@ -8,17 +8,18 @@
 export const NAV = [
   { key: 'dashboard', label: 'Dashboard', icon: 'home', path: '/dashboard', ready: true },
   { key: 'po', label: 'Customer PO', icon: 'file', path: '/sales/customer-po', ready: true },
-  { key: 'so', label: 'Sales Order', icon: 'cart', path: '/sales/orders', ready: true },
   { key: 'pi', label: 'Proforma Invoice', icon: 'receipt', path: '/sales/proforma-invoices', ready: true },
   { key: 'receipts', label: 'Payment Received', icon: 'wallet', path: '/sales/payments', ready: true },
   { key: 'invoices', label: 'Sales Invoice', icon: 'tax', path: '/sales/invoices', ready: true },
   { key: 'reminders', label: 'Invoice Reminders', icon: 'bell', path: '/sales/reminders', ready: true, badge: 'reminders' },
+  { key: 'purchase', label: 'Purchase Invoice', icon: 'cart', path: '/purchases/invoices', ready: true },
 ];
 
 export const MASTER_DATA = [
   { key: 'customers', label: 'Customers', icon: 'users', path: '/customers', ready: false },
   { key: 'suppliers', label: 'Suppliers', icon: 'truck', path: '/suppliers', ready: false },
   { key: 'services', label: 'Service Catalogue', icon: 'shield', path: '/services', ready: true },
+  { key: 'banks', label: 'Bank Accounts', icon: 'building', path: '/bank-accounts', ready: true },
   { key: 'tax', label: 'Tax & Charges', icon: 'tax', path: '/tax', ready: false },
 ];
 

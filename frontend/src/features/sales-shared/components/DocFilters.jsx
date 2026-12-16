@@ -1,4 +1,5 @@
 import Button from '../../../components/ui/Button';
+import Combobox from '../../../components/ui/Combobox';
 import SearchInput from '../../../components/ui/SearchInput';
 
 /**
@@ -15,20 +16,16 @@ export default function DocFilters({ list, statuses, searchPlaceholder = 'Search
         <SearchInput value={filters.search} onChange={(v) => patchFilter('search', v)} placeholder={searchPlaceholder} />
       </div>
 
-      <label className="filterbar__field">
+      <label className="filterbar__field filterbar__field--status">
         <span>Status</span>
-        <select className="control" value={filters.status} onChange={(e) => patchFilter('status', e.target.value)}>
-          <option value="">All Status</option>
-          {groups.map((g) =>
-            g.label ? (
-              <optgroup key={g.label} label={g.label}>
-                {g.options.map((s) => <option key={s}>{s}</option>)}
-              </optgroup>
-            ) : (
-              g.options.map((s) => <option key={s}>{s}</option>)
-            ),
-          )}
-        </select>
+        <Combobox
+          value={filters.status}
+          onChange={(e) => patchFilter('status', e.target.value)}
+          placeholder="All Status"
+          emptyLabel="All Status"
+          options={groups.flatMap((g) => g.options.map((s) => ({ value: s, label: s, group: g.label || undefined })))}
+          aria-label="Status"
+        />
       </label>
 
       <div className="filterbar__field">

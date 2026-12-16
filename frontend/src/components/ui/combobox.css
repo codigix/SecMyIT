@@ -1,0 +1,127 @@
+/* Searchable dropdown (Combobox.jsx). The list is portalled to <body> so tables / drawers never clip it. */
+.cbx {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+}
+.cbx .cbx__input {
+  padding-right: 30px;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+.cbx .cbx__input:focus {
+  cursor: text;
+}
+.cbx__toggle {
+  position: absolute;
+  top: 0;
+  right: 2px;
+  bottom: 0;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+.cbx__toggle svg {
+  transition: transform 0.15s var(--ease);
+}
+.cbx.is-open .cbx__toggle svg {
+  transform: rotate(180deg);
+}
+.cbx.is-disabled .cbx__toggle {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.cbx-list {
+  position: fixed;
+  z-index: 200;
+  margin: 0;
+  padding: 4px;
+  list-style: none;
+  overflow-y: auto;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+  font-size: 13px;
+  animation: cbx-in 0.12s var(--ease);
+}
+.cbx-list__group {
+  padding: 8px 10px 4px;
+  color: var(--text-faint);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.cbx-list__opt {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: 7px;
+  color: var(--text);
+  cursor: pointer;
+}
+.cbx-list__label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.cbx-list__opt.is-active {
+  background: var(--primary-soft);
+}
+.cbx-list__opt.is-selected {
+  color: var(--primary-dark);
+  font-weight: 600;
+}
+.cbx-list__opt--clear {
+  color: var(--text-muted);
+  font-style: italic;
+}
+.cbx-list__opt--create {
+  justify-content: flex-start;
+  color: var(--primary-dark);
+  font-weight: 600;
+}
+.cbx-list__empty {
+  padding: 10px;
+  color: var(--text-muted);
+  font-size: 12.5px;
+}
+
+/* ---------- sizes in specific places ---------- */
+/* compact editable grids (PO items / milestones): narrow cells need a slimmer arrow */
+.grid-table__row .cbx .cbx__input {
+  padding-right: 20px;
+}
+.grid-table__row .cbx__toggle {
+  width: 18px;
+}
+.ms-tools__every {
+  width: 150px;
+}
+.filterbar__field--status .cbx {
+  width: 180px;
+}
+.pagination__limit .control {
+  height: 32px;
+  font-size: 12.5px;
+}
+@media (max-width: 800px) {
+  .filterbar__field--status .cbx {
+    width: 100%;
+  }
+}
+
+@keyframes cbx-in {
+  from { opacity: 0; transform: translateY(-3px); }
+  to { opacity: 1; transform: none; }
+}

@@ -42,7 +42,7 @@ export default function PaymentFormDrawer({ receipt, presetPiId, busy, onSave, o
   }, [pi?.id]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const customers = unique(pis, 'customerId', (p) => p.customerName);
-  const pos = unique(pis.filter((p) => !values.customerId || p.customerId === values.customerId), 'poId', (p) => `${p.poCode} · ${p.customerPoNumber}`);
+  const pos = unique(pis.filter((p) => !values.customerId || p.customerId === values.customerId), 'poId', (p) => [p.poCode, p.customerPoNumber].filter(Boolean).join(' · '));
   const piOptions = pis.filter((p) => (!values.customerId || p.customerId === values.customerId) && (!values.poId || p.poId === values.poId));
 
   const previous = pi ? pi.receivedAmount : 0;

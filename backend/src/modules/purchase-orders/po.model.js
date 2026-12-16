@@ -7,7 +7,10 @@ export const trackingEvent = (status, note = '') => ({ status, note, at: new Dat
  * Builds the persisted PO shape from a validated DTO + resolved lookups.
  * Pure function: no I/O.
  */
-export function buildPurchaseOrder(dto, { customer, paymentTerm }) {
+/** Days allowed to pay a proforma; used to pre-fill its due date. */
+export const DEFAULT_CREDIT_DAYS = 15;
+
+export function buildPurchaseOrder(dto, { customer }) {
   return {
     customerId: customer.id,
     customerName: customer.name,
@@ -17,16 +20,19 @@ export function buildPurchaseOrder(dto, { customer, paymentTerm }) {
     subject: dto.subject,
     references: dto.references,
     customerContact: dto.customerContact,
+    customerPhone: dto.customerPhone,
+    customerEmail: dto.customerEmail,
     pricingMode: dto.pricingMode,
     milestoneBasis: dto.milestoneBasis,
     poDate: dto.poDate,
+    receivedDate: dto.receivedDate,
     validityDate: dto.validityDate,
     startDate: dto.startDate,
     deliveryDate: dto.deliveryDate,
     currency: dto.currency,
-    paymentTermId: paymentTerm.id,
-    paymentTermName: paymentTerm.name,
-    creditDays: paymentTerm.creditDays,
+    // Payment terms are typed as printed on the customer's PO (free text).
+    paymentTermName: dto.paymentTermName,
+    creditDays: DEFAULT_CREDIT_DAYS,
     terms: dto.terms,
     notes: dto.notes,
     attachment: dto.attachment,

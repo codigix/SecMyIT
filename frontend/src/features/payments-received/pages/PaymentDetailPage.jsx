@@ -86,7 +86,6 @@ export default function PaymentDetailPage() {
             <LinkedDocs
               items={[
                 { icon: 'file', label: 'Customer PO', code: r.poCode, to: `${SALES_PATHS.po}/${r.poId}` },
-                { icon: 'cart', label: 'Sales Order', code: r.soCode, to: `${SALES_PATHS.so}/${r.salesOrderId}` },
                 { icon: 'receipt', label: 'Proforma Invoice', code: r.piCode, to: `${SALES_PATHS.pi}/${r.piId}` },
                 { icon: 'wallet', label: 'Receipt', code: r.code, status: r.status },
               ]}

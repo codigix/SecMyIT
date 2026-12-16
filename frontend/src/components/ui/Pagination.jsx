@@ -1,4 +1,5 @@
 import Button from './Button';
+import Combobox from './Combobox';
 import './pagination.css';
 
 /** 1 … 4 5 [6] 7 8 … 13 */
@@ -42,13 +43,15 @@ export default function Pagination({ meta, onPage, onLimit, limits = [10, 20, 50
       </div>
 
       {onLimit ? (
-        <select className="control pagination__limit" value={meta.limit} onChange={(e) => onLimit(Number(e.target.value))} aria-label="Rows per page">
-          {limits.map((l) => (
-            <option key={l} value={l}>
-              {l} / page
-            </option>
-          ))}
-        </select>
+        <div className="pagination__limit">
+          <Combobox
+            value={meta.limit}
+            onChange={(e) => onLimit(Number(e.target.value))}
+            minListWidth={130}
+            options={limits.map((l) => ({ value: l, label: `${l} / page` }))}
+            aria-label="Rows per page"
+          />
+        </div>
       ) : (
         <span />
       )}

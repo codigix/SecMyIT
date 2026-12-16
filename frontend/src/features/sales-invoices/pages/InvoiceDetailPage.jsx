@@ -46,7 +46,7 @@ export default function InvoiceDetailPage() {
       step="invoice"
       section={{ label: 'Sales Invoice', to: SALES_PATHS.invoice }}
       doc={inv}
-      description={`${inv.customerName} · ${inv.milestoneName} (${inv.milestonePercent}%) · ${inv.soCode}`}
+      description={`${inv.customerName} · ${inv.milestoneName} (${inv.milestonePercent}%) · ${inv.poCode}`}
       banner={nextStep(inv, submit)}
       actions={
         <>
@@ -78,7 +78,6 @@ export default function InvoiceDetailPage() {
             <LinkedDocs
               items={[
                 { icon: 'file', label: 'Customer PO', code: inv.poCode, to: `${SALES_PATHS.po}/${inv.poId}` },
-                { icon: 'cart', label: 'Sales Order', code: inv.soCode, to: `${SALES_PATHS.so}/${inv.salesOrderId}` },
                 { icon: 'receipt', label: 'Proforma Invoice', code: inv.piCode, to: `${SALES_PATHS.pi}/${inv.piId}` },
                 { icon: 'tax', label: 'Sales Invoice', code: inv.code, status: inv.status },
               ]}

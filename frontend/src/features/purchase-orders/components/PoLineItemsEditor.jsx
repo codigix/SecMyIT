@@ -1,5 +1,6 @@
 import { useMemo } from 'react';
 import Button from '../../../components/ui/Button';
+import Combobox from '../../../components/ui/Combobox';
 import Icon from '../../../components/ui/Icon';
 import { formatCurrency } from '../../../utils/format';
 import { PRICING_MODES, SERVICE_UNITS, TAX_RATES } from '../constants';
@@ -18,8 +19,22 @@ const groupByCategory = (services) =>
  */
 export default function PoLineItemsEditor({ form, services }) {
   const { values, errors, totals, setField, selectService, updateItem, addItem, removeItem } = form;
-  const groups = useMemo(() => Object.entries(groupByCategory(services)), [services]);
+  const serviceOptions = useMemo(
+    () =>
+      // Only catalogue services (products such as licences are not offered here).
+      Object.entries(groupByCategory(services.filter((s) => (s.kind || 'service') === 'service'))).flatMap(([category, list]) =>
+        list.map((s) => ({ value: s.id, label: s.oem ? `${s.name} — ${s.oem}` : s.name, group: category })),
+      ),
+    [services],
+  );
   const breakup = values.pricingMode === 'breakup';
+  /** One field: a catalogue service fills the line; any other typed text becomes a custom item description. */
+  const pickItem = (i, picked) => {
+    if (serviceOptions.some((o) => o.value === picked)) return selectService(i, picked);
+    selectService(i, '');
+    updateItem(i, 'description', picked);
+    return undefined;
+  };
   const money = (v) => formatCurrency(v, values.currency);
   const bad = (i, f) => (errors[`items.${i}.${f}`] ? 'is-invalid' : '');
   const units = (unit) => (SERVICE_UNITS.includes(unit) || !unit ? SERVICE_UNITS : [unit, ...SERVICE_UNITS]);
@@ -32,8 +47,8 @@ export default function PoLineItemsEditor({ form, services }) {
     <div className="fsection">
       <div className="fsection__title">
         <div>
-          <h3>Items / Services</h3>
-          <span>Pick from the catalogue or type the item exactly as on the PO. GST is calculated per line.</span>
+          <h3>Services</h3>
+          <span>Pick a service from the catalogue or type it exactly as on the PO. GST is calculated per line.</span>
         </div>
         <div className="row">
           <div className="segmented segmented--sm" role="radiogroup" aria-label="Pricing">
@@ -50,8 +65,7 @@ export default function PoLineItemsEditor({ form, services }) {
       <div className="grid-table">
         <div className={`grid-table__head ${grid}`}>
           <span>#</span>
-          <span>Item · OEM · Device Count</span>
-          <span>SAC</span>
+          <span>Service</span>
           <span>Qty / Unit</span>
           <span>Term</span>
           {breakup ? (
@@ -71,27 +85,19 @@ export default function PoLineItemsEditor({ form, services }) {
         {values.items.map((item, i) => (
           <div className={`grid-table__row ${grid}`} key={item._key}>
             <span className="items__no">{i + 1}</span>
-            <div className="svc-cell">
-              <select className="control svc-cell__pick" value={item.serviceId} onChange={(e) => selectService(i, e.target.value)}>
-                <option value="">Custom item…</option>
-                {groups.map(([category, list]) => (
-                  <optgroup key={category} label={category}>
-                    {list.map((s) => <option key={s.id} value={s.id}>{s.oem ? `${s.name} — ${s.oem}` : s.name}</option>)}
-                  </optgroup>
-                ))}
-              </select>
-              <input className={`control ${bad(i, 'description')}`} placeholder="Item as printed on the PO" value={item.description} onChange={(e) => updateItem(i, 'description', e.target.value)} />
-              <div className="svc-cell__pair">
-                <input className="control" placeholder="OEM / product" value={item.oem} onChange={(e) => updateItem(i, 'oem', e.target.value)} />
-                <input className="control" placeholder="Device count, e.g. Server - 5, Endpoint - 130" value={item.coverage} onChange={(e) => updateItem(i, 'coverage', e.target.value)} />
-              </div>
-            </div>
-            <input className={`control ${bad(i, 'sac')}`} inputMode="numeric" maxLength={6} placeholder="997331" value={item.sac} onChange={(e) => updateItem(i, 'sac', e.target.value)} />
-            <div className="svc-cell">
+            <Combobox
+              creatable
+              className={`control svc-cell__pick ${bad(i, 'description')}`}
+              value={serviceOptions.some((o) => o.value === item.serviceId) ? item.serviceId : item.description}
+              onChange={(e) => pickItem(i, e.target.value)}
+              placeholder="Search or type service…"
+              minListWidth={380}
+              options={serviceOptions}
+              aria-label="Service"
+            />
+            <div className="qty-unit">
               {numInput(i, item, 'quantity')}
-              <select className="control" value={item.unit} onChange={(e) => updateItem(i, 'unit', e.target.value)}>
-                {units(item.unit).map((u) => <option key={u}>{u}</option>)}
-              </select>
+              <Combobox creatable value={item.unit} onChange={(e) => updateItem(i, 'unit', e.target.value)} placeholder="Unit" minListWidth={170} options={units(item.unit).map((u) => ({ value: u, label: u }))} aria-label="Unit" />
             </div>
             <div className="pct-input">
               <input className={`control ${bad(i, 'termYears')}`} type="number" min="0" max="10" value={item.termYears} onChange={(e) => updateItem(i, 'termYears', e.target.value)} />
@@ -106,9 +112,7 @@ export default function PoLineItemsEditor({ form, services }) {
             ) : (
               numInput(i, item, 'unitPrice', '0.00')
             )}
-            <select className="control" value={item.taxPercent} onChange={(e) => updateItem(i, 'taxPercent', e.target.value)}>
-              {TAX_RATES.map((t) => <option key={t} value={t}>{t}%</option>)}
-            </select>
+            <Combobox creatable className={`control ${bad(i, 'taxPercent')}`} value={item.taxPercent} onChange={(e) => updateItem(i, 'taxPercent', e.target.value)} placeholder="%" minListWidth={120} options={TAX_RATES.map((t) => ({ value: t, label: `${t}%` }))} aria-label="GST %" />
             <span className="items__right num">
               {money(totals.lines[i].amount)}
               <small>GST {money(totals.lines[i].tax)}</small>
@@ -122,7 +126,6 @@ export default function PoLineItemsEditor({ form, services }) {
         <div className={`grid-table__foot ${grid}`}>
           <span />
           <strong>Total ({values.items.length} items)</strong>
-          <span />
           <span />
           <span />
           {breakup ? (

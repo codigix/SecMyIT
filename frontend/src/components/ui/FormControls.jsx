@@ -1,3 +1,4 @@
+import Combobox from './Combobox';
 import './form.css';
 
 /** Label + control + error wrapper shared by every input. */
@@ -24,17 +25,20 @@ export function TextInput({ label, error, hint, required, span, ...rest }) {
   );
 }
 
-export function SelectInput({ label, error, hint, required, span, options, placeholder, ...rest }) {
+/**
+ * Searchable dropdown field. `placeholder` also adds a "clear" row (like a <select> placeholder option).
+ * `creatable` accepts typed text that is not in the list.
+ */
+export function SelectInput({ label, error, hint, required, span, options, placeholder, creatable, ...rest }) {
   return (
     <Field label={label} error={error} hint={hint} required={required} span={span}>
-      <select className="control" {...rest}>
-        {placeholder !== undefined && <option value="">{placeholder}</option>}
-        {options.map((o) => (
-          <option key={o.value} value={o.value}>
-            {o.label}
-          </option>
-        ))}
-      </select>
+      <Combobox
+        options={options}
+        placeholder={placeholder ?? (creatable ? 'Search or type…' : 'Search…')}
+        emptyLabel={placeholder}
+        creatable={creatable}
+        {...rest}
+      />
     </Field>
   );
 }

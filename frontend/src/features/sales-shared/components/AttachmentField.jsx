@@ -3,7 +3,7 @@ import Icon from '../../../components/ui/Icon';
 import { MAX_FILE_BYTES, formatBytes, readFileAsAttachment } from '../utils/fileReader';
 
 /** Drop-zone style file picker. value: { name, size, dataUrl } | null */
-export default function AttachmentField({ label, value, onChange, error, accept = '.pdf,.png,.jpg,.jpeg', hint = 'PDF or image, up to 2 MB' }) {
+export default function AttachmentField({ label, value, onChange, error, required, span, accept = '.pdf,.png,.jpg,.jpeg', hint = 'PDF or image, up to 2 MB' }) {
   const input = useRef(null);
   const [localError, setLocalError] = useState('');
 
@@ -18,8 +18,13 @@ export default function AttachmentField({ label, value, onChange, error, accept 
   const message = localError || error;
 
   return (
-    <div className="field">
-      {label && <span className="field__label">{label}</span>}
+    <div className={`field ${message ? 'field--error' : ''}`} style={span ? { gridColumn: `span ${span}` } : undefined}>
+      {label && (
+        <span className="field__label">
+          {label}
+          {required && <b className="field__req"> *</b>}
+        </span>
+      )}
       {value ? (
         <div className="attach attach--filled">
           <Icon name="paperclip" size={16} />

@@ -5,9 +5,9 @@ import dashboardRoutes from '../modules/dashboard/dashboard.routes.js';
 import paymentReceivedRoutes from '../modules/payments-received/paymentReceived.routes.js';
 import paymentTermRoutes from '../modules/payment-terms/paymentTerm.routes.js';
 import proformaInvoiceRoutes from '../modules/proforma-invoices/proformaInvoice.routes.js';
+import purchaseInvoiceRoutes from '../modules/purchase-invoices/purchaseInvoice.routes.js';
 import purchaseOrderRoutes from '../modules/purchase-orders/po.routes.js';
 import salesInvoiceRoutes from '../modules/sales-invoices/salesInvoice.routes.js';
-import salesOrderRoutes from '../modules/sales-orders/salesOrder.routes.js';
 import reminderRoutes from '../modules/sales-workflow/reminders.routes.js';
 import serviceCatalogueRoutes from '../modules/service-catalogue/serviceCatalogue.routes.js';
 
@@ -22,12 +22,15 @@ router.use('/payment-terms', paymentTermRoutes);
 router.use('/bank-accounts', bankAccountRoutes);
 router.use('/services', serviceCatalogueRoutes);
 
-// Sales workflow: Customer PO → Sales Order → Proforma → Payment → Sales Invoice
+// Sales workflow: Customer PO → Proforma → Payment → Sales Invoice.
+// The sales-order module is no longer routed; its data only links older documents.
 router.use('/purchase-orders', purchaseOrderRoutes);
-router.use('/sales-orders', salesOrderRoutes);
 router.use('/proforma-invoices', proformaInvoiceRoutes);
 router.use('/payments-received', paymentReceivedRoutes);
 router.use('/sales-invoices', salesInvoiceRoutes);
 router.use('/invoice-reminders', reminderRoutes);
+
+// Purchases: vendor bills and payments made (Amount Payable).
+router.use('/purchase-invoices', purchaseInvoiceRoutes);
 
 export default router;

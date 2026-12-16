@@ -39,12 +39,12 @@ export default function InvoiceFormDrawer({ invoice, presetPiId, busy, onSave, o
     patch({
       customerId: pi.customerId,
       poId: pi.poId,
-      ...(values.description ? {} : { description: `${pi.milestoneName} billing — ${pi.milestonePercent}% of customer PO ${pi.customerPoNumber}` }),
+      ...(values.description ? {} : { description: `${pi.milestoneName} billing — ${pi.milestonePercent}% of customer PO ${pi.customerPoNumber || pi.poCode}` }),
     });
   }, [pi?.id]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const customers = unique(pis, 'customerId', (p) => p.customerName);
-  const pos = unique(pis.filter((p) => !values.customerId || p.customerId === values.customerId), 'poId', (p) => `${p.poCode} · ${p.customerPoNumber}`);
+  const pos = unique(pis.filter((p) => !values.customerId || p.customerId === values.customerId), 'poId', (p) => [p.poCode, p.customerPoNumber].filter(Boolean).join(' · '));
   const piOptions = pis.filter((p) => (!values.customerId || p.customerId === values.customerId) && (!values.poId || p.poId === values.poId));
 
   const pickPi = (piId) => {
@@ -79,10 +79,10 @@ export default function InvoiceFormDrawer({ invoice, presetPiId, busy, onSave, o
           <FormGrid cols={2}>
             <SelectInput label="Select Customer" value={values.customerId} disabled={isEdit} onChange={(e) => patch({ customerId: e.target.value, poId: '', piId: '' })} placeholder="All customers" options={customers} />
             <SelectInput label="Select Customer PO" value={values.poId} disabled={isEdit} onChange={(e) => patch({ poId: e.target.value, piId: '' })} placeholder="All POs" options={pos} />
-            <TextInput label="Sales Order" value={pi?.soCode || ''} placeholder="Auto-filled" disabled />
             <SelectInput
               label="Select Proforma Invoice / Milestone"
               required
+              span={2}
               value={values.piId}
               error={errors.piId}
               disabled={isEdit}

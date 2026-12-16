@@ -18,7 +18,6 @@ export const toReceiptDocument = (r) => ({
     { label: 'Proforma Invoice', value: r.piCode },
     { label: 'Customer PO No.', value: r.customerPoNumber },
     { label: 'Engagement', value: r.engagementName },
-    { label: 'Sales Order', value: r.soCode },
     { label: 'Milestone', value: r.milestoneName },
   ],
   columns: [

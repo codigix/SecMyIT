@@ -5,10 +5,9 @@ import { filterDocuments, paginate } from '../../common/utils/listQuery.js';
 import { sumBy } from '../../common/utils/money.js';
 import { clean } from '../../common/utils/validation.js';
 import { customerService } from '../customers/customer.service.js';
-import { paymentTermService } from '../payment-terms/paymentTerm.service.js';
 import { loadSalesData } from '../sales-workflow/workflow.data.js';
 import { PO_STATUS } from './po.constants.js';
-import { buildPurchaseOrder, trackingEvent } from './po.model.js';
+import { DEFAULT_CREDIT_DAYS, buildPurchaseOrder, trackingEvent } from './po.model.js';
 import { presentPurchaseOrder } from './po.presenter.js';
 import { purchaseOrderRepository as repo } from './po.repository.js';
 
@@ -16,7 +15,6 @@ const SEARCH_FIELDS = ['code', 'customerPoNumber', 'customerName', 'engagementNa
 
 const resolveLookups = async (dto) => ({
   customer: await customerService.getById(dto.customerId),
-  paymentTerm: await paymentTermService.getById(dto.paymentTermId),
 });
 
 export const purchaseOrderService = {
@@ -70,6 +68,7 @@ export const purchaseOrderService = {
     const note = submitting ? 'PO details updated and submitted' : 'PO details edited';
     await repo.update(id, {
       ...buildPurchaseOrder(dto, await resolveLookups(dto)),
+      creditDays: record.creditDays ?? DEFAULT_CREDIT_DAYS,
       status,
       tracking: [...record.tracking, trackingEvent(status, note)],
     });
@@ -79,9 +78,10 @@ export const purchaseOrderService = {
   async submit(id) {
     const record = await this.getRecord(id);
     ensure(record.status === PO_STATUS.DRAFT, 'Only draft POs can be submitted.');
+    ensure(record.attachment, 'Upload the original customer PO PDF (edit the PO) before submitting.');
     await repo.update(id, {
       status: PO_STATUS.SUBMITTED,
-      tracking: [...record.tracking, trackingEvent(PO_STATUS.SUBMITTED, 'PO submitted – ready for sales order')],
+      tracking: [...record.tracking, trackingEvent(PO_STATUS.SUBMITTED, 'PO submitted – ready for proforma invoice')],
     });
     return this.getById(id);
   },

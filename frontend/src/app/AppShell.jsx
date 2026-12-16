@@ -1,20 +1,22 @@
 import { Outlet } from 'react-router-dom';
-import { useReminderCount } from '../hooks/useReminderCount';
+import ReminderPopup from '../features/invoice-reminders/components/ReminderPopup';
+import { useReminderFeed } from '../hooks/useReminderFeed';
 import Header from './Header';
 import Sidebar from './Sidebar';
 import './appShell.css';
 
 export default function AppShell() {
-  const reminders = useReminderCount();
+  const reminders = useReminderFeed();
   return (
     <div className="shell">
-      <Sidebar badges={{ reminders }} />
+      <Sidebar badges={{ reminders: reminders.count }} />
       <div className="shell__body">
-        <Header reminders={reminders} />
+        <Header reminders={reminders.count} />
         <main className="shell__main">
           <Outlet />
         </main>
       </div>
+      <ReminderPopup urgent={reminders.urgent} loaded={reminders.loaded} />
     </div>
   );
 }

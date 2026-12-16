@@ -66,7 +66,7 @@ export default function PoListPage() {
         onView={(po) => drawer.openView(po.id)}
         onEdit={(po) => drawer.openEdit(po.id)}
         onSubmit={(po) => run(() => purchaseOrderApi.submit(po.id), `${po.code} submitted`)}
-        onCreateOrder={(po) => navigate(`${SALES_PATHS.so}/new?poId=${po.id}`)}
+        onCreatePi={(po) => navigate(`${SALES_PATHS.pi}/new?poId=${po.id}`)}
         onDelete={setToDelete}
         onCreate={() => drawer.openCreate()}
       />

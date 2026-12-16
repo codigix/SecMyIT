@@ -1,17 +1,15 @@
 /** Routes of the Sales module, in workflow order. */
 export const SALES_PATHS = {
   po: '/sales/customer-po',
-  so: '/sales/orders',
   pi: '/sales/proforma-invoices',
   payment: '/sales/payments',
   invoice: '/sales/invoices',
   reminders: '/sales/reminders',
 };
 
-/** Customer PO → Sales Order → Proforma → Payment → Sales Invoice → Reminder (repeat per milestone). */
+/** Customer PO → Proforma → Payment → Sales Invoice → Reminder (repeat per milestone). */
 export const WORKFLOW_STEPS = [
   { key: 'po', label: 'Customer PO', hint: 'Register PO', icon: 'file', path: SALES_PATHS.po },
-  { key: 'so', label: 'Sales Order', hint: 'Link to PO', icon: 'cart', path: SALES_PATHS.so },
   { key: 'pi', label: 'Proforma Invoice', hint: 'Bill milestone', icon: 'receipt', path: SALES_PATHS.pi },
   { key: 'payment', label: 'Payment Received', hint: 'Record receipt', icon: 'wallet', path: SALES_PATHS.payment },
   { key: 'invoice', label: 'Sales Invoice', hint: 'Final invoice', icon: 'tax', path: SALES_PATHS.invoice },

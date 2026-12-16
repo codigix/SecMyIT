@@ -21,7 +21,6 @@ export default function ReminderTable({ items, loading, filtered }) {
     { key: 'type', header: 'Reminder', render: (r) => <Badge tone={TYPE_BY_KEY[r.type]?.tone}>{TYPE_BY_KEY[r.type]?.label}</Badge> },
     { key: 'customerName', header: 'Customer Name', className: 'wrap', render: (r) => <PartyCell name={r.customerName} engagement={r.engagementName} /> },
     { key: 'poCode', header: 'PO Number', render: (r) => <DocRef code={r.poCode} sub={r.customerPoNumber} to={`${SALES_PATHS.po}/${r.poId}`} /> },
-    { key: 'soCode', header: 'Sales Order', render: (r) => (r.soCode ? <DocRef code={r.soCode} to={`${SALES_PATHS.so}/${r.salesOrderId}`} /> : <span className="muted">—</span>) },
     { key: 'milestone', header: 'Milestone', render: (r) => <DocRef code={r.milestone} sub={r.piCode} /> },
     { key: 'amount', header: 'Amount', align: 'right', render: (r) => <strong className="num">{formatCurrency(r.amount, r.currency)}</strong> },
     { key: 'dueDate', header: 'Due Date', render: (r) => formatDate(r.dueDate) },

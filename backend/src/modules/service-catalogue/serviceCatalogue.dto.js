@@ -1,5 +1,4 @@
 import { Validator, clean, isNonEmptyString, toNumber } from '../../common/utils/validation.js';
-import { ENGAGEMENT_TYPES, SERVICE_UNITS } from '../purchase-orders/po.constants.js';
 
 export const SERVICE_KINDS = ['service', 'product'];
 
@@ -28,8 +27,9 @@ export function parseServiceDto(body = {}) {
 
   v.check(isNonEmptyString(dto.name), 'name', 'Service name is required');
   v.check(isNonEmptyString(dto.category), 'category', 'Category / practice area is required');
-  v.check(ENGAGEMENT_TYPES.includes(dto.billing), 'billing', 'Select the engagement / billing type');
-  v.check(SERVICE_UNITS.includes(dto.unit), 'unit', 'Select a unit');
+  // Pick from ENGAGEMENT_TYPES / SERVICE_UNITS or type your own.
+  v.check(Boolean(dto.billing), 'billing', 'Select or type the engagement / billing type');
+  v.check(Boolean(dto.unit), 'unit', 'Select or type a unit');
   v.check(/^\d{6}$/.test(dto.sac), 'sac', 'SAC must be 6 digits');
   v.check(dto.taxPercent >= 0 && dto.taxPercent <= 100, 'taxPercent', 'GST must be 0-100');
   v.check(dto.rate >= 0, 'rate', 'Rate cannot be negative');

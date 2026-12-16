@@ -1,4 +1,6 @@
 import { FormGrid, SelectInput, TextArea, TextInput } from '../../../components/ui/FormControls';
+import { todayISO } from '../../../utils/format';
+import AttachmentField from '../../sales-shared/components/AttachmentField';
 import { CURRENCIES, ENGAGEMENT_TYPES } from '../constants';
 
 const textProps = ({ values, errors, setField }) => (name) => ({
@@ -16,7 +18,7 @@ const Title = ({ title, desc }) => (
   </div>
 );
 
-/** Section 1 — header of the customer's PO letter. */
+/** Section 1 — register the PO received from the customer: who, PO number, dates and the original PDF. */
 export function PoLetterSection({ form, lookups }) {
   const { values, errors, selectCustomer, setField } = form;
   const text = textProps(form);
@@ -24,7 +26,7 @@ export function PoLetterSection({ form, lookups }) {
 
   return (
     <div className="fsection">
-      <Title title="Customer PO Information" desc="Enter exactly as printed on the customer’s purchase order." />
+      <Title title="PO Received & Customer PO Information" desc="Register the purchase order received from the customer." />
       <FormGrid cols={4}>
         <SelectInput
           label="Customer Name"
@@ -37,55 +39,65 @@ export function PoLetterSection({ form, lookups }) {
           placeholder="Select customer"
           options={lookups.customers.map((c) => ({ value: c.id, label: `${c.name} · ${c.city}` }))}
         />
-        <TextInput label="Customer PO Ref. No." required placeholder="e.g. HO/IT/159/2025-26" {...text('customerPoNumber')} />
-        <TextInput label="PO Date" required type="date" {...text('poDate')} />
+        <TextInput label="Customer PO Number" required span={2} placeholder="Enter PO number, e.g. HO/IT/159/2025-26" {...text('customerPoNumber')} />
+        <TextInput label="PO Date" required type="date" hint="Date printed on the customer PO" {...text('poDate')} />
+        <TextInput label="PO Received Date" required type="date" min={values.poDate} max={todayISO()} hint="Date your company received it" {...text('receivedDate')} />
         <SelectInput
           label="Currency"
           value={values.currency}
           onChange={(e) => setField('currency', e.target.value)}
           options={CURRENCIES.map((c) => ({ value: c, label: c }))}
         />
-        <TextInput label="Subject" span={3} placeholder="e.g. Purchase Order for Cybersecurity Product implementation, configuration and support" {...text('subject')} />
-        <TextArea label="References" span={4} rows={2} placeholder={'e.g. 1) Revised quotation dt. 20.10.2025\n2) Meeting at head office on 18.10.2025'} {...text('references')} />
+        <span />
+        <AttachmentField
+          label="Upload Original Customer PO PDF"
+          required
+          span={4}
+          value={values.attachment}
+          error={errors.attachment}
+          accept=".pdf,.png,.jpg,.jpeg"
+          hint="PDF (or scanned image), up to 2 MB — required to submit the PO"
+          onChange={(file) => setField('attachment', file)}
+        />
+        <TextInput label="Customer Phone Number" type="tel" span={2} inputMode="tel" placeholder="e.g. +91 98765 43210" {...text('customerPhone')} />
+        <TextInput label="Customer Email" type="email" span={2} placeholder="e.g. it.manager@customer.com" {...text('customerEmail')} />
       </FormGrid>
     </div>
   );
 }
 
-/** Section 2 — engagement, contract period, payment terms and contact. */
-export function PoEngagementSection({ form, lookups }) {
-  const { values, errors, setField, selectPaymentTerm } = form;
+/** Section 2 — engagement, contract period and payment terms. */
+export function PoEngagementSection({ form }) {
+  const { values, errors, setField } = form;
   const text = textProps(form);
 
   return (
     <div className="fsection">
-      <Title title="Engagement & Contract" desc="Used on every Sales Order, Proforma and Tax Invoice of this PO." />
+      <Title title="Engagement & Contract" desc="Used on every Proforma and Tax Invoice of this PO." />
       <FormGrid cols={4}>
-        <TextInput label="Engagement / Project Name" required span={2} placeholder="e.g. Cybersecurity Products – Implementation & 3-Year Support" {...text('engagementName')} />
+        <TextInput label="Engagement / Project Name" required span={3} placeholder="e.g. Cybersecurity Products – Implementation & 3-Year Support" {...text('engagementName')} />
         <SelectInput
           label="Engagement Type"
           required
+          creatable
           value={values.engagementType}
           error={errors.engagementType}
           onChange={(e) => setField('engagementType', e.target.value)}
           placeholder="Select type"
           options={ENGAGEMENT_TYPES.map((t) => ({ value: t, label: t }))}
         />
-        <SelectInput
-          label="Payment Terms"
-          required
-          value={values.paymentTermId}
-          error={errors.paymentTermId}
-          hint="Template fills % milestones"
-          onChange={(e) => selectPaymentTerm(e.target.value)}
-          placeholder="Select payment terms"
-          options={lookups.paymentTerms.map((t) => ({ value: t.id, label: t.name }))}
-        />
         <TextInput label="Contract / Service Start" required type="date" {...text('startDate')} />
         <TextInput label="Contract / Service End" required type="date" min={values.startDate} {...text('deliveryDate')} />
         <TextInput label="PO Validity (optional)" type="date" min={values.poDate} {...text('validityDate')} />
         <span />
-        <TextArea label="Customer Contact (Kind Attn.)" span={4} rows={2} placeholder="Name, designation, mobile, email" {...text('customerContact')} />
+        <TextArea
+          label="Payment Terms"
+          required
+          span={4}
+          rows={4}
+          placeholder={'Type the payment terms as printed on the PO, e.g.\n1) 50% advance along with PO\n2) 30% after implementation\n3) 20% on completion, within 15 days of invoice'}
+          {...text('paymentTermName')}
+        />
       </FormGrid>
     </div>
   );

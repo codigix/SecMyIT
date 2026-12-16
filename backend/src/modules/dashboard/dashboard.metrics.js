@@ -1,114 +1,168 @@
 import { addDays } from '../../common/utils/dates.js';
 import { round2, sumBy as sum } from '../../common/utils/money.js';
-import { PO_STATUS } from '../purchase-orders/po.constants.js';
+import { DUE_SOON_DAYS, MILESTONE_STAGE as STAGE, isIssued } from '../sales-workflow/workflow.constants.js';
 
-/** Pure aggregation helpers for the dashboard. Input: presented POs (see po.presenter). No I/O. */
+/** Pure aggregation helpers for the Account Dashboard. No I/O. */
 
-const isActive = (po) => po.status !== PO_STATUS.CANCELLED;
-const isOpen = (po) => po.status === PO_STATUS.SUBMITTED || po.status === PO_STATUS.IN_PROGRESS;
-const isOverdue = (po) => po.overdueAmount > 0;
+const stat = (list, pick) => ({ count: list.length, amount: sum(list, pick) });
 
-export const daysBetween = (from, to) => Math.round((Date.parse(to) - Date.parse(from)) / 86400000) + 1;
-export const inRange = (po, from, to) => po.poDate >= from && po.poDate <= to;
+/* ---------- Indian financial year (1 April – 31 March) ---------- */
 
-export const percentChange = (current, previous) =>
-  previous > 0 ? round2(((current - previous) / previous) * 100) : null;
-
-export function periodTotals(pos) {
-  const active = pos.filter(isActive);
+export function financialYear(iso, offset = 0) {
+  const year = Number(iso.slice(0, 4));
+  const startYear = (Number(iso.slice(5, 7)) >= 4 ? year : year - 1) + offset;
   return {
-    orderValue: sum(active, (p) => p.total),
-    openOrders: pos.filter(isOpen).length,
-    received: sum(active, (p) => p.amountReceived),
-    outstanding: sum(active, (p) => p.balanceAmount),
-    overdue: sum(active, (p) => p.overdueAmount),
+    start: `${startYear}-04-01`,
+    end: `${startYear + 1}-03-31`,
+    label: `FY ${startYear}-${String(startYear + 1).slice(2)}`,
+  };
+}
+const within = (date, fy) => date >= fy.start && date <= fy.end;
+
+/* ---------- Receivables: proforma raised, money not yet in ---------- */
+
+const RECEIVABLE_STAGES = [STAGE.PI_RAISED, STAGE.PART_PAID, STAGE.INVOICED];
+
+/** Flattens every billable milestone with its PO for the figures below. */
+export const milestoneRows = (pos) =>
+  pos.flatMap((po) => po.milestones.map((m) => ({ po, m, due: m.pi?.dueDate || m.dueDate })));
+
+export function receivables(rows, today) {
+  const open = rows.filter(({ m }) => RECEIVABLE_STAGES.includes(m.stage) && m.balance > 0);
+  const soon = addDays(today, DUE_SOON_DAYS);
+  return {
+    total: stat(open, (r) => r.m.balance),
+    overdue: stat(open.filter((r) => r.due < today), (r) => r.m.balance),
+    upcoming: stat(open.filter((r) => r.due >= today && r.due <= soon), (r) => r.m.balance),
   };
 }
 
-const shortDate = (iso) =>
-  new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
-const shortMonth = (iso) =>
-  new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-US', { month: 'short', timeZone: 'UTC' });
-
-function buildBuckets(from, to, granularity) {
-  const buckets = [];
-  if (granularity === 'month') {
-    let cursor = `${from.slice(0, 7)}-01`;
-    while (cursor <= to) {
-      const d = new Date(`${cursor}T00:00:00Z`);
-      const monthEnd = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 0)).toISOString().slice(0, 10);
-      buckets.push({ start: cursor < from ? from : cursor, end: monthEnd > to ? to : monthEnd, label: shortMonth(cursor) });
-      cursor = addDays(monthEnd, 1);
-    }
-    return buckets;
-  }
-  const step = granularity === 'week' ? 7 : 1;
-  for (let start = from; start <= to; start = addDays(start, step)) {
-    const end = step === 1 ? start : addDays(start, step - 1) > to ? to : addDays(start, step - 1);
-    buckets.push({ start, end, label: shortDate(start) });
-  }
-  return buckets;
+/** Next documents to raise: proforma for milestones due now, sales invoice for paid milestones. */
+export function invoicesToRaise(rows, today) {
+  const soon = addDays(today, DUE_SOON_DAYS);
+  const pi = rows.filter(({ m }) => (m.stage === STAGE.PENDING || m.stage === STAGE.PI_DRAFT) && m.dueDate <= soon);
+  const salesInvoice = rows.filter(({ m }) => m.stage === STAGE.PAID);
+  return {
+    count: pi.length + salesInvoice.length,
+    amount: round2(sum(pi, (r) => r.m.amount) + sum(salesInvoice, (r) => r.m.amount)),
+    pi: stat(pi, (r) => r.m.amount),
+    salesInvoice: stat(salesInvoice, (r) => r.m.amount),
+  };
 }
 
-/** PO value vs money received, bucketed by PO date. Granularity follows range length. */
-export function buildTrend(pos, from, to) {
-  const days = daysBetween(from, to);
-  const granularity = days <= 31 ? 'day' : days <= 120 ? 'week' : 'month';
-  const active = pos.filter(isActive);
-  const points = buildBuckets(from, to, granularity).map(({ start, end, label }) => {
-    const inBucket = active.filter((po) => po.poDate >= start && po.poDate <= end);
-    return {
-      label,
-      orderValue: sum(inBucket, (p) => p.total),
-      received: sum(inBucket, (p) => p.amountReceived),
-    };
-  });
-  return { granularity, points };
+/* ---------- Payables: vendor bills ---------- */
+
+export function payables(bills) {
+  const open = bills.filter((b) => b.balance > 0);
+  return {
+    totalPurchase: stat(bills, (b) => b.total),
+    total: stat(open, (b) => b.balance),
+    overdue: stat(open.filter((b) => b.overdue), (b) => b.balance),
+    upcoming: stat(open.filter((b) => b.dueSoon), (b) => b.balance),
+  };
 }
 
-/** Order value per customer: top N plus an "Others" slice. */
-export function valueByCustomer(pos, topN = 4) {
-  const totals = new Map();
-  pos.filter(isActive).forEach((po) => {
-    const row = totals.get(po.customerId) || { customerId: po.customerId, name: po.customerName, value: 0 };
-    row.value = round2(row.value + po.total);
-    totals.set(po.customerId, row);
-  });
-  const sorted = [...totals.values()].sort((a, b) => b.value - a.value);
-  const top = sorted.slice(0, topN);
-  const rest = sorted.slice(topN);
-  if (rest.length) top.push({ customerId: 'others', name: 'Others', value: sum(rest, (r) => r.value) });
-  return top;
+/* ---------- Turnover: issued sales invoices, taxable value (excl. GST) ---------- */
+
+export function turnover(invoices, fy) {
+  const list = invoices.filter((i) => isIssued(i) && within(i.invoiceDate, fy));
+  return { label: fy.label, count: list.length, amount: sum(list, (i) => i.amount), withTax: sum(list, (i) => i.total) };
 }
 
-export function paymentStatus(pos) {
-  const active = pos.filter(isActive);
-  const overdue = active.filter(isOverdue);
-  const row = (key, label, list, pick = (p) => p.total) => ({ key, label, count: list.length, amount: sum(list, pick) });
-  return [
-    row('all', 'Total purchase orders', active),
-    row('paid', 'Fully paid', active.filter((p) => p.balanceAmount === 0)),
-    row('partial', 'Partially paid', active.filter((p) => p.amountReceived > 0 && p.balanceAmount > 0)),
-    row('unpaid', 'Unpaid', active.filter((p) => p.amountReceived === 0)),
-    row('overdue', 'Overdue milestones', overdue, (p) => p.overdueAmount),
-  ];
+/* ---------- Workflow pipeline: where every milestone stands ---------- */
+
+export function pipeline(allPos, rows, reminders, today) {
+  const soon = addDays(today, DUE_SOON_DAYS);
+  const by = (...stages) => rows.filter(({ m }) => stages.includes(m.stage));
+  const live = allPos.filter((p) => p.status !== 'Cancelled');
+  const urgent = reminders.filter((r) => r.type === 'overdue' || r.type === 'due' || r.type === 'to-invoice');
+  return {
+    received: { count: live.length, amount: sum(live, (p) => p.total) },
+    entry: {
+      draft: allPos.filter((p) => p.status === 'Draft').length,
+      registered: live.filter((p) => p.status !== 'Draft').length,
+    },
+    piToRaise: stat(by(STAGE.PENDING, STAGE.PI_DRAFT).filter(({ m }) => m.dueDate <= soon), (r) => r.m.amount),
+    awaitingPayment: stat(by(...RECEIVABLE_STAGES), (r) => r.m.balance),
+    toInvoice: stat(by(STAGE.PAID), (r) => r.m.amount),
+    reminders: { count: urgent.length },
+    nextMilestones: stat(by(STAGE.PENDING).filter(({ m }) => m.dueDate > soon), (r) => r.m.amount),
+    completed: stat(by(STAGE.COMPLETED), (r) => r.m.amount),
+  };
 }
 
-/** Open engagements ordered by completion / service end date; negative daysLeft means it is past the end date. */
-export function upcomingDeliveries(pos, today, limit = 5) {
+/* ---------- PO-wise billing & outstanding ---------- */
+
+const NEXT_ACTION = {
+  [STAGE.PENDING]: 'Raise PI',
+  [STAGE.PI_DRAFT]: 'Submit PI',
+  [STAGE.PI_RAISED]: 'Record Payment',
+  [STAGE.PART_PAID]: 'Record Payment',
+  [STAGE.INVOICED]: 'Record Payment',
+  [STAGE.PAID]: 'Create Sales Invoice',
+};
+
+export function poBilling(pos, today) {
   return pos
-    .filter(isOpen)
-    .sort((a, b) => a.deliveryDate.localeCompare(b.deliveryDate))
-    .slice(0, limit)
-    .map((po) => ({
-      id: po.id,
-      code: po.code,
-      customerName: po.customerName,
-      engagementName: po.engagementName,
-      deliveryDate: po.deliveryDate,
-      status: po.status,
-      daysLeft: Math.round((Date.parse(po.deliveryDate) - Date.parse(today)) / 86400000),
-    }));
+    .map((po) => {
+      const ms = po.milestones;
+      const billed = sum(ms.filter((m) => m.pi && m.stage !== STAGE.PI_DRAFT), (m) => m.amount);
+      const receivable = sum(ms.filter((m) => RECEIVABLE_STAGES.includes(m.stage)), (m) => m.balance);
+      const next = ms.find((m) => m.stage !== STAGE.COMPLETED) || null;
+      const nextDue = next ? next.pi?.dueDate || next.dueDate : null;
+      return {
+        id: po.id,
+        code: po.code,
+        customerPoNumber: po.customerPoNumber,
+        customerName: po.customerName,
+        engagementName: po.engagementName,
+        status: po.status,
+        currency: po.currency,
+        total: po.total,
+        billed,
+        invoiced: po.invoicedAmount,
+        received: po.amountReceived,
+        receivable,
+        toBill: round2(Math.max(po.total - billed, 0)),
+        outstanding: po.balanceAmount,
+        overdue: po.overdueAmount,
+        milestonesDone: ms.filter((m) => m.stage === STAGE.COMPLETED).length,
+        milestonesTotal: ms.length,
+        billingPercent: po.billingPercent,
+        next: next
+          ? {
+              id: next.id,
+              name: next.name,
+              stage: next.stage,
+              piId: next.pi?.id || null,
+              dueDate: nextDue,
+              daysLeft: Math.round((Date.parse(nextDue) - Date.parse(today)) / 86400000),
+              action: NEXT_ACTION[next.stage] || null,
+            }
+          : null,
+      };
+    })
+    .sort((a, b) => b.overdue - a.overdue || (a.next?.dueDate || '9999').localeCompare(b.next?.dueDate || '9999'));
+}
+
+/* ---------- Month-wise trend for the current financial year ---------- */
+
+const monthLabel = (ym) => new Date(`${ym}-01T00:00:00Z`).toLocaleDateString('en-US', { month: 'short', timeZone: 'UTC' });
+
+export function monthlyTrend({ invoices, receipts, bills }, fy, today) {
+  const months = [];
+  for (let d = fy.start.slice(0, 7); d <= today.slice(0, 7) && d <= fy.end.slice(0, 7); ) {
+    months.push(d);
+    const [y, m] = d.split('-').map(Number);
+    d = m === 12 ? `${y + 1}-01` : `${y}-${String(m + 1).padStart(2, '0')}`;
+  }
+  const inMonth = (date, ym) => (date || '').startsWith(ym);
+  return months.map((ym) => ({
+    label: monthLabel(ym),
+    sales: sum(invoices.filter((i) => isIssued(i) && inMonth(i.invoiceDate, ym)), (i) => i.total),
+    received: sum(receipts.filter((r) => r.status === 'Confirmed' && inMonth(r.receiptDate, ym)), (r) => r.amount),
+    purchase: sum(bills.filter((b) => inMonth(b.billDate, ym)), (b) => b.total),
+  }));
 }
 
 export function recentActivities(pos, limit = 6) {

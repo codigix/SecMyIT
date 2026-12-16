@@ -32,3 +32,6 @@
 .atile--purple { --tone: var(--purple); --tone-soft: #efe8fe; }
 .atile--teal { --tone: var(--teal); --tone-soft: var(--teal-soft); }
 .atile--orange { --tone: var(--orange); --tone-soft: var(--orange-soft); }
+
+.atile--green { --tone: var(--green); --tone-soft: var(--green-soft); }
+.atile--coral { --tone: var(--coral); --tone-soft: var(--coral-soft); }
