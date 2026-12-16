@@ -20,6 +20,7 @@ export function SalesTrendCard({ trend, fy }) {
         <Loading />
       ) : (
         <ColumnChart
+          height={210}
           labels={trend.map((p) => p.label)}
           format={compact}
           series={[
@@ -44,7 +45,7 @@ export function TurnoverCard({ compare, kpis }) {
         <Loading />
       ) : (
         <TrendLine
-          height={240}
+          height={200}
           labels={compare.map((p) => p.label)}
           format={compact}
           series={[

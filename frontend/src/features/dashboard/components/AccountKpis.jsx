@@ -70,13 +70,13 @@ function Tile({ tile, kpi, all, onOpen }) {
   const meter = all && tile.meter ? tile.meter(all) : null;
   return (
     <button type="button" className={`acc-tile acc-tile--${tile.tone} ${alert ? 'acc-tile--alert' : ''}`} onClick={onOpen}>
-      <span className="acc-tile__head">
-        <span className="acc-tile__icon"><Icon name={tile.icon} size={17} /></span>
+      <span className="acc-tile__icon"><Icon name={tile.icon} size={19} /></span>
+      <span className="acc-tile__body">
         <span className="acc-tile__label">{tile.label}</span>
+        <strong className="acc-tile__value">{kpi ? formatMoney(kpi.amount) : '—'}</strong>
+        <span className="acc-tile__hint">{kpi ? tile.hint(kpi) : ' '}</span>
+        {meter && <Meter part={meter[0]} whole={meter[1]} />}
       </span>
-      <strong className="acc-tile__value">{kpi ? formatMoney(kpi.amount) : '—'}</strong>
-      <span className="acc-tile__hint">{kpi ? tile.hint(kpi) : ' '}</span>
-      {meter && <Meter part={meter[0]} whole={meter[1]} />}
     </button>
   );
 }

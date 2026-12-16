@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import './charts.css';
 
-const SIZE = 196;
-const STROKE = 26;
+const SIZE = 168;
+const STROKE = 22;
 const R = (SIZE - STROKE) / 2;
 const C = 2 * Math.PI * R;
 

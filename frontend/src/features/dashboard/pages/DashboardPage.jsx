@@ -9,7 +9,6 @@ import { AgeingCard, BillingMixCard, CustomerBillingCard, SalesTrendCard, Turnov
 import HeroBanner from '../components/HeroBanner';
 import PoBillingCard from '../components/PoBillingCard';
 import QuickActionsCard from '../components/QuickActionsCard';
-import WorkflowCard from '../components/WorkflowCard';
 import { useDashboard } from '../hooks/useDashboard';
 import { greeting } from '../utils/dashboardFormat';
 import '../dashboard.css';
@@ -50,8 +49,6 @@ export default function DashboardPage() {
             <TurnoverCard compare={data?.turnoverCompare} kpis={data?.kpis} />
             <AgeingCard ageing={data?.ageing} />
           </div>
-
-          <WorkflowCard pipeline={data?.pipeline} />
 
           <div className="dash-grid dash-grid--1-1">
             <CustomerBillingCard customers={data?.customerBilling} />
