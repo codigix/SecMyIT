@@ -148,21 +148,105 @@ export function poBilling(pos, today) {
 /* ---------- Month-wise trend for the current financial year ---------- */
 
 const monthLabel = (ym) => new Date(`${ym}-01T00:00:00Z`).toLocaleDateString('en-US', { month: 'short', timeZone: 'UTC' });
+const inMonth = (date, ym) => (date || '').startsWith(ym);
 
-export function monthlyTrend({ invoices, receipts, bills }, fy, today) {
+/** The 12 months (YYYY-MM) of a financial year, April first. */
+function fyMonths(fy) {
   const months = [];
-  for (let d = fy.start.slice(0, 7); d <= today.slice(0, 7) && d <= fy.end.slice(0, 7); ) {
+  for (let d = fy.start.slice(0, 7); d <= fy.end.slice(0, 7); ) {
     months.push(d);
     const [y, m] = d.split('-').map(Number);
     d = m === 12 ? `${y + 1}-01` : `${y}-${String(m + 1).padStart(2, '0')}`;
   }
-  const inMonth = (date, ym) => (date || '').startsWith(ym);
-  return months.map((ym) => ({
-    label: monthLabel(ym),
-    sales: sum(invoices.filter((i) => isIssued(i) && inMonth(i.invoiceDate, ym)), (i) => i.total),
-    received: sum(receipts.filter((r) => r.status === 'Confirmed' && inMonth(r.receiptDate, ym)), (r) => r.amount),
-    purchase: sum(bills.filter((b) => inMonth(b.billDate, ym)), (b) => b.total),
-  }));
+  return months;
+}
+
+/** Sales, money in, purchases and money out per month, April to the current month. */
+export function monthlyTrend({ invoices, receipts, bills }, fy, today) {
+  const payments = bills.flatMap((b) => b.payments || []);
+  return fyMonths(fy)
+    .filter((ym) => ym <= today.slice(0, 7))
+    .map((ym) => ({
+      label: monthLabel(ym),
+      sales: sum(invoices.filter((i) => isIssued(i) && inMonth(i.invoiceDate, ym)), (i) => i.total),
+      received: sum(receipts.filter((r) => r.status === 'Confirmed' && inMonth(r.receiptDate, ym)), (r) => r.amount),
+      purchase: sum(bills.filter((b) => inMonth(b.billDate, ym)), (b) => b.total),
+      paid: sum(payments.filter((p) => inMonth(p.paymentDate, ym)), (p) => p.amount),
+    }));
+}
+
+/** Cumulative turnover (excl. GST) month by month: this FY to date vs the whole of last FY. */
+export function turnoverCompare(invoices, currentFy, lastFy, today) {
+  const issued = invoices.filter(isIssued);
+  const cur = fyMonths(currentFy);
+  const prev = fyMonths(lastFy);
+  let runCur = 0;
+  let runPrev = 0;
+  return cur.map((ym, i) => {
+    runPrev += sum(issued.filter((x) => inMonth(x.invoiceDate, prev[i])), (x) => x.amount);
+    const future = ym > today.slice(0, 7);
+    if (!future) runCur += sum(issued.filter((x) => inMonth(x.invoiceDate, ym)), (x) => x.amount);
+    return { label: monthLabel(ym), current: future ? null : round2(runCur), last: round2(runPrev) };
+  });
+}
+
+/* ---------- Ageing: how late the open money is ---------- */
+
+const AGE_BUCKETS = [
+  { key: 'notDue', label: 'Not yet due', test: (d) => d <= 0 },
+  { key: 'd30', label: '1–30 days', test: (d) => d >= 1 && d <= 30 },
+  { key: 'd60', label: '31–60 days', test: (d) => d >= 31 && d <= 60 },
+  { key: 'd90', label: '61–90 days', test: (d) => d >= 61 && d <= 90 },
+  { key: 'd90plus', label: '90+ days', test: (d) => d > 90 },
+];
+
+/** items: [{ due, amount }] → amount per overdue-days bucket. */
+export function ageing(items, today) {
+  const late = (due) => Math.round((Date.parse(today) - Date.parse(due)) / 86400000);
+  return AGE_BUCKETS.map((b) => {
+    const list = items.filter((x) => b.test(late(x.due)));
+    return { key: b.key, label: b.label, count: list.length, amount: sum(list, (x) => x.amount) };
+  });
+}
+
+export const receivableItems = (rows) =>
+  rows.filter(({ m }) => RECEIVABLE_STAGES.includes(m.stage) && m.balance > 0).map(({ m, due }) => ({ due, amount: m.balance }));
+
+/* ---------- Where the PO value stands (milestone value by stage) ---------- */
+
+export function billingMix(rows, today) {
+  const soon = addDays(today, DUE_SOON_DAYS);
+  const groups = [
+    { key: 'completed', label: 'Completed', test: (m) => m.stage === STAGE.COMPLETED },
+    { key: 'toInvoice', label: 'Paid, invoice pending', test: (m) => m.stage === STAGE.PAID },
+    { key: 'awaiting', label: 'Awaiting payment', test: (m) => RECEIVABLE_STAGES.includes(m.stage) },
+    { key: 'piDue', label: 'PI to raise (15 days)', test: (m) => [STAGE.PENDING, STAGE.PI_DRAFT].includes(m.stage) && m.dueDate <= soon },
+    { key: 'upcoming', label: 'Upcoming milestones', test: (m) => [STAGE.PENDING, STAGE.PI_DRAFT].includes(m.stage) && m.dueDate > soon },
+  ];
+  return groups.map((g) => {
+    const list = rows.filter(({ m }) => g.test(m));
+    return { key: g.key, label: g.label, count: list.length, amount: sum(list, (r) => r.m.amount) };
+  });
+}
+
+/* ---------- Customer-wise billing (largest PO value first) ---------- */
+
+export function customerBilling(poRows, limit = 6) {
+  const map = new Map();
+  poRows.forEach((r) => {
+    const c = map.get(r.customerName) || { name: r.customerName, total: 0, received: 0, receivable: 0, toBill: 0, overdue: 0, pos: 0 };
+    c.total += r.total;
+    c.received += r.received;
+    c.receivable += r.receivable;
+    c.toBill += Math.max(r.total - r.received - r.receivable, 0);
+    c.overdue += r.overdue;
+    c.pos += 1;
+    map.set(r.customerName, c);
+  });
+  return [...map.values()]
+    .map((c) => ({ ...c, total: round2(c.total), received: round2(c.received), receivable: round2(c.receivable), toBill: round2(c.toBill), overdue: round2(c.overdue) }))
+    .sort((a, b) => b.total - a.total)
+    .slice(0, limit);
 }
 
 export function recentActivities(pos, limit = 6) {

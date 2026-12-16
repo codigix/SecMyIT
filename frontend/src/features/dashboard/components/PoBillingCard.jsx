@@ -40,13 +40,20 @@ export default function PoBillingCard({ rows }) {
     },
     {
       key: 'progress',
-      header: 'Milestones',
-      render: (r) => (
-        <div className="mbar" title={`${r.milestonesDone} of ${r.milestonesTotal} completed`}>
-          <span className="mbar__track"><i style={{ width: `${r.milestonesTotal ? (r.milestonesDone / r.milestonesTotal) * 100 : 0}%` }} /></span>
-          <small>{r.milestonesDone}/{r.milestonesTotal}</small>
-        </div>
-      ),
+      header: 'Collection',
+      render: (r) => {
+        const rest = Math.max(r.total - r.received - r.receivable, 0);
+        return (
+          <div className="mbar" title={`Received ${money(r.received)} · Receivable ${money(r.receivable)} · Yet to bill ${money(rest)} · ${r.milestonesDone}/${r.milestonesTotal} milestones done`}>
+            <span className="mbar__seg">
+              {r.received > 0 && <i style={{ flex: `${r.received} 1 0px`, background: 'var(--viz-1)' }} />}
+              {r.receivable > 0 && <i style={{ flex: `${r.receivable} 1 0px`, background: 'var(--viz-2)' }} />}
+              {rest > 0 && <i style={{ flex: `${rest} 1 0px`, background: 'var(--viz-3)' }} />}
+            </span>
+            <small>{r.milestonesDone}/{r.milestonesTotal}</small>
+          </div>
+        );
+      },
     },
     {
       key: 'next',

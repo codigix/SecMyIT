@@ -8,6 +8,11 @@ import { collectReminders } from '../sales-workflow/reminders.service.js';
 import { isIssued } from '../sales-workflow/workflow.constants.js';
 import { loadSalesData } from '../sales-workflow/workflow.data.js';
 import {
+  ageing,
+  billingMix,
+  customerBilling,
+  receivableItems,
+  turnoverCompare,
   financialYear,
   invoicesToRaise,
   milestoneRows,
@@ -37,6 +42,7 @@ export const dashboardService = {
     const lastFy = financialYear(today, -1);
     const issuedInvoices = data.invoices.filter(isIssued);
 
+    const poRows = poBilling(registered, today);
     const recv = receivables(rows, today);
     const pay = payables(bills);
 
@@ -65,8 +71,15 @@ export const dashboardService = {
         .sort((a, b) => a.daysLeft - b.daysLeft)
         .slice(0, 5)
         .map(({ id, code, vendorName, billNo, balance, dueDate, daysLeft }) => ({ id, code, vendorName, billNo, balance, dueDate, daysLeft })),
-      poBilling: poBilling(registered, today),
+      poBilling: poRows,
       trend: monthlyTrend({ invoices: data.invoices, receipts: data.receipts, bills }, currentFy, today),
+      turnoverCompare: turnoverCompare(data.invoices, currentFy, lastFy, today),
+      ageing: {
+        receivable: ageing(receivableItems(rows), today),
+        payable: ageing(bills.filter((b) => b.balance > 0).map((b) => ({ due: b.dueDate, amount: b.balance })), today),
+      },
+      billingMix: billingMix(rows, today),
+      customerBilling: customerBilling(poRows),
       recentActivities: recentActivities(allPos),
     };
   },

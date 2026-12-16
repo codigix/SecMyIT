@@ -5,4 +5,5 @@ export const DASH_PATHS = {
   ...SALES_PATHS,
   purchase: '/purchases/invoices',
   banks: '/bank-accounts',
+  customers: '/customers',
 };

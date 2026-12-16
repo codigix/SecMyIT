@@ -3,7 +3,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { normalizePath } from 'vite';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const backendSrc = path.resolve(here, '../../backend/src');
+const backendSrc = path.resolve(here, '../server');
 const backendApp = path.join(backendSrc, 'app.js');
 const inBackend = (file) => Boolean(file) && normalizePath(file).startsWith(normalizePath(backendSrc));
 
@@ -20,11 +20,11 @@ const mount = (middlewares, getApp) =>
   });
 
 /**
- * Serves the JSON-file API (backend/src) inside the Vite server, on the same port as the UI.
- * No separate backend process is needed: `npm run dev` in frontend/ is enough.
- * Data is still read from / written to backend/src/database/data/*.json.
+ * Serves the JSON-file API (frontend/server) inside the Vite server, on the same port as the UI.
+ * No separate backend process is needed: `npm run dev` is enough.
+ * Data is read from / written to frontend/data/*.json (see server/config/env.js).
  *
- * Dev: backend code is loaded through Vite's module graph, so edits under backend/src
+ * Dev: server code is loaded through Vite's module graph, so edits under server/
  * take effect on the next request without restarting. Preview: plain Node import.
  */
 export default function jsonApiPlugin() {
