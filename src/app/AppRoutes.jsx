@@ -11,6 +11,7 @@ import PurchaseOrderRoutes from '../features/purchase-orders/routes';
 import SalesInvoiceRoutes from '../features/sales-invoices/routes';
 import PrintDocumentPage from '../features/sales-shared/pages/PrintDocumentPage';
 import ServiceCataloguePage from '../features/service-catalogue/pages/ServiceCataloguePage';
+import DataBackupPage from '../features/settings/pages/DataBackupPage';
 import AppShell from './AppShell';
 
 /** Each feature owns its sub-routes; register it here with a path prefix. */
@@ -41,6 +42,7 @@ export default function AppRoutes() {
         <Route path="customers" element={<CustomersPage />} />
         <Route path="services" element={<ServiceCataloguePage />} />
         <Route path="bank-accounts" element={<BankAccountsPage />} />
+        <Route path="settings" element={<DataBackupPage />} />
 
         {/* Old address of the PO module. */}
         <Route path="purchase-orders/*" element={<Navigate to="/sales/customer-po" replace />} />

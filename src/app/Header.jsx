@@ -1,10 +1,8 @@
 import { useEffect, useRef } from 'react';
-import { useNavigate } from 'react-router-dom';
 import Icon from '../components/ui/Icon';
 import './header.css';
 
-export default function Header({ reminders = 0 }) {
-  const navigate = useNavigate();
+export default function Header({ reminders = 0, onBellClick }) {
   const searchRef = useRef(null);
 
   // Ctrl/Cmd + K focuses the search box.
@@ -37,7 +35,7 @@ export default function Header({ reminders = 0 }) {
           className="header__icon"
           aria-label={`Invoice reminders: ${reminders} need action`}
           title={reminders ? `${reminders} milestone(s) need action` : 'Invoice reminders'}
-          onClick={() => navigate('/sales/reminders')}
+          onClick={onBellClick}
         >
           <Icon name="bell" size={21} />
           {reminders > 0 && <span className="header__dot">{reminders > 9 ? '9+' : reminders}</span>}

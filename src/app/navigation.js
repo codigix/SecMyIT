@@ -23,4 +23,4 @@ export const MASTER_DATA = [
   { key: 'tax', label: 'Tax & Charges', icon: 'tax', path: '/tax', ready: false },
 ];
 
-export const SETTINGS = { key: 'settings', label: 'Settings', icon: 'settings', path: '/settings', ready: false };
+export const SETTINGS = { key: 'settings', label: 'Data & Backup', icon: 'settings', path: '/settings', ready: true };

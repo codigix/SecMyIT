@@ -1,5 +1,8 @@
-const BASE_URL = import.meta.env.VITE_API_URL || '/api';
-
+/**
+ * No server and no network API: every "request" is answered inside the browser
+ * by the ERP engine (src/engine), which keeps the JSON data in browser storage.
+ * Same { data, meta } result and ApiError as before, so pages did not change.
+ */
 export class ApiError extends Error {
   constructor(message, status, fieldErrors) {
     super(message);
@@ -8,31 +11,35 @@ export class ApiError extends Error {
   }
 }
 
-const toQuery = (params = {}) => {
-  const qs = new URLSearchParams();
-  Object.entries(params).forEach(([k, v]) => {
-    if (v !== undefined && v !== null && v !== '') qs.set(k, v);
-  });
-  const s = qs.toString();
-  return s ? `?${s}` : '';
-};
+/** Query values arrive as strings, exactly like a URL query string. */
+const toQuery = (params = {}) =>
+  Object.fromEntries(
+    Object.entries(params)
+      .filter(([, v]) => v !== undefined && v !== null && v !== '')
+      .map(([k, v]) => [k, String(v)]),
+  );
 
-/** Single place that talks to fetch. Returns { data, meta }. */
+let engine;
+const loadEngine = () => (engine ||= import('../../engine/app.js'));
+
+/** Returns { data, meta }. */
 export async function request(path, { method = 'GET', body, params } = {}) {
-  let res;
+  let result;
   try {
-    res = await fetch(`${BASE_URL}${path}${toQuery(params)}`, {
+    const { handleRequest } = await loadEngine();
+    result = await handleRequest({
       method,
-      headers: body ? { 'Content-Type': 'application/json' } : undefined,
-      body: body ? JSON.stringify(body) : undefined,
+      path,
+      query: toQuery(params),
+      body: body === undefined ? undefined : JSON.parse(JSON.stringify(body)),
     });
-  } catch {
-    throw new ApiError('Cannot reach the server. Is the backend running?', 0);
+  } catch (err) {
+    throw new ApiError(err?.message || 'Could not load the ERP data', 0);
   }
 
-  const json = await res.json().catch(() => ({}));
-  if (!res.ok || json.success === false) {
-    throw new ApiError(json.message || `Request failed (${res.status})`, res.status, json.errors);
+  const json = result.body || {};
+  if (result.status >= 400 || json.success === false) {
+    throw new ApiError(json.message || `Request failed (${result.status})`, result.status, json.errors);
   }
   return { data: json.data, meta: json.meta };
 }
