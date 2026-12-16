@@ -37,7 +37,9 @@ export function PoLetterSection({ form, lookups }) {
           hint={customer && [customer.industry, customer.city].filter(Boolean).join(' · ')}
           onChange={(e) => selectCustomer(e.target.value)}
           placeholder="Select customer"
-          options={lookups.customers.map((c) => ({ value: c.id, label: `${c.name} · ${c.city}` }))}
+          options={lookups.customers
+            .filter((c) => c.status !== 'Inactive' || c.id === values.customerId)
+            .map((c) => ({ value: c.id, label: [c.name, c.city].filter(Boolean).join(' · ') }))}
         />
         <TextInput label="Customer PO Number" required span={2} placeholder="Enter PO number, e.g. HO/IT/159/2025-26" {...text('customerPoNumber')} />
         <TextInput label="PO Date" required type="date" hint="Date printed on the customer PO" {...text('poDate')} />

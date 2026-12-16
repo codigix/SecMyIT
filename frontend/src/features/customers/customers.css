@@ -1,0 +1,40 @@
+.cust-cell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.cust-avatar {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: var(--primary-soft);
+  color: var(--primary-dark);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.text-bad {
+  color: #c23434;
+}
+
+/* numbered sections in the customer drawer */
+.cust-section {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+.cust-section__num {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  background: var(--primary-gradient);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+}

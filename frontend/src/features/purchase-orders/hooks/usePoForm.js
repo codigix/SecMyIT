@@ -15,16 +15,17 @@ export function usePoForm(initialValues, { customers = [], services = [] }) {
     clearError(name);
   };
 
-  /** Picking a customer pre-fills the email from the customer master (still editable); a typed email is kept. */
+  /** Picking a customer pre-fills phone and email from the customer master (still editable); typed values are kept. */
   const selectCustomer = (customerId) => {
     const customer = customers.find((c) => c.id === customerId);
     setValues((v) => {
-      const previousEmail = customers.find((c) => c.id === v.customerId)?.email || '';
-      const untouched = !v.customerEmail || v.customerEmail === previousEmail;
-      return { ...v, customerId, customerEmail: untouched ? customer?.email || '' : v.customerEmail };
+      const previous = customers.find((c) => c.id === v.customerId) || {};
+      const fill = (field, key) => (!v[field] || v[field] === (previous[key] || '') ? customer?.[key] || '' : v[field]);
+      return { ...v, customerId, customerEmail: fill('customerEmail', 'email'), customerPhone: fill('customerPhone', 'phone') };
     });
     clearError('customerId');
     clearError('customerEmail');
+    clearError('customerPhone');
   };
 
   const listOps = (key, factory, max = Infinity) => ({

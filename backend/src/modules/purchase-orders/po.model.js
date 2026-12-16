@@ -32,7 +32,8 @@ export function buildPurchaseOrder(dto, { customer }) {
     currency: dto.currency,
     // Payment terms are typed as printed on the customer's PO (free text).
     paymentTermName: dto.paymentTermName,
-    creditDays: DEFAULT_CREDIT_DAYS,
+    // Proforma payment due date = PI date + the customer's credit days (customer master).
+    creditDays: Number.isInteger(customer?.creditDays) ? customer.creditDays : DEFAULT_CREDIT_DAYS,
     terms: dto.terms,
     notes: dto.notes,
     attachment: dto.attachment,

@@ -16,7 +16,7 @@ export const NAV = [
 ];
 
 export const MASTER_DATA = [
-  { key: 'customers', label: 'Customers', icon: 'users', path: '/customers', ready: false },
+  { key: 'customers', label: 'Customers', icon: 'users', path: '/customers', ready: true },
   { key: 'suppliers', label: 'Suppliers', icon: 'truck', path: '/suppliers', ready: false },
   { key: 'services', label: 'Service Catalogue', icon: 'shield', path: '/services', ready: true },
   { key: 'banks', label: 'Bank Accounts', icon: 'building', path: '/bank-accounts', ready: true },

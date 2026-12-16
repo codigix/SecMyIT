@@ -1,4 +1,5 @@
-import { useRef } from 'react';
+import { useEffect, useRef } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import Button from '../../../components/ui/Button';
 import Drawer from '../../../components/ui/Drawer';
 import { formatCurrency } from '../../../utils/format';
@@ -19,6 +20,18 @@ export default function PoFormDrawer({ po, lookups, busy, onSave, onClose }) {
   const form = usePoForm(po ? poToForm(po) : emptyPoForm(), lookups);
   const rootRef = useRef(null);
   const isEdit = Boolean(po);
+
+  // "New Customer PO" from the customer master: /new?customerId=… pre-selects the customer (and its phone / email).
+  const [params] = useSearchParams();
+  const presetCustomer = params.get('customerId');
+  const presetDone = useRef(false);
+  useEffect(() => {
+    if (isEdit || !presetCustomer || presetDone.current) return;
+    if (lookups.customers.some((c) => c.id === presetCustomer)) {
+      presetDone.current = true;
+      form.selectCustomer(presetCustomer);
+    }
+  }, [isEdit, presetCustomer, lookups.customers]); // eslint-disable-line react-hooks/exhaustive-deps
   const isDraft = !po || po.status === 'Draft';
 
   /** Scrolls to the section holding a field with an error. */

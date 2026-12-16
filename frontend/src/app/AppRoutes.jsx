@@ -1,6 +1,7 @@
 import { Navigate, Route, Routes } from 'react-router-dom';
 import EmptyState from '../components/ui/EmptyState';
 import BankAccountsPage from '../features/bank-accounts/pages/BankAccountsPage';
+import CustomersPage from '../features/customers/pages/CustomersPage';
 import DashboardPage from '../features/dashboard/pages/DashboardPage';
 import PurchaseInvoicesPage from '../features/purchase-invoices/pages/PurchaseInvoicesPage';
 import RemindersPage from '../features/invoice-reminders/pages/RemindersPage';
@@ -37,6 +38,7 @@ export default function AppRoutes() {
           <Route index element={<Navigate to="invoices" replace />} />
           <Route path="invoices" element={<PurchaseInvoicesPage />} />
         </Route>
+        <Route path="customers" element={<CustomersPage />} />
         <Route path="services" element={<ServiceCataloguePage />} />
         <Route path="bank-accounts" element={<BankAccountsPage />} />
 
