@@ -9,6 +9,7 @@ import { confirmedReceipts } from '../sales-workflow/billing.ledger.js';
 import { DOC_STATUS, isIssued } from '../sales-workflow/workflow.constants.js';
 import { loadSalesData } from '../sales-workflow/workflow.data.js';
 import { presentPaymentReceived } from './paymentReceived.presenter.js';
+import { customerStatements } from './paymentReceived.statement.js';
 import { paymentReceivedRepository as repo } from './paymentReceived.repository.js';
 
 const SEARCH_FIELDS = ['code', 'piCode', 'poCode', 'customerPoNumber', 'customerName', 'engagementName', 'referenceNo'];
@@ -77,6 +78,7 @@ export const paymentReceivedService = {
       received: sumBy(confirmed, (r) => r.amount),
       partial: confirmed.filter((r) => r.paymentType === 'Partial').length,
       drafts: rows.filter((r) => r.status === DOC_STATUS.DRAFT).length,
+      statements: customerStatements(data, query),
     };
     return { ...paginate(rows, query), summary };
   },

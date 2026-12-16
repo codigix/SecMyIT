@@ -13,6 +13,7 @@ import SalesListLayout from '../../sales-shared/components/SalesListLayout';
 import { SALES_PATHS } from '../../sales-shared/constants';
 import { useDrawerRoute } from '../../sales-shared/hooks/useDrawerRoute';
 import { openPrint } from '../../sales-shared/utils/print';
+import CustomerStatement from '../components/CustomerStatement';
 import PaymentFormDrawer from '../components/PaymentFormDrawer';
 import PaymentTable from '../components/PaymentTable';
 import { RECEIPT_STATUSES } from '../utils/paymentForm';
@@ -61,6 +62,7 @@ export default function PaymentListPage() {
       errorTitle="Could not load payments"
       overlays={
         <>
+          {s?.statements?.map((st) => <CustomerStatement key={st.customerId} statement={st} />)}
           {(drawer.isCreate || (drawer.editId && editing.doc)) && (
             <PaymentFormDrawer
               key={drawer.editId || 'new'}
