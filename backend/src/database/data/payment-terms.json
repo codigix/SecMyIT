@@ -1,0 +1,187 @@
+[
+  {
+    "id": "pt-custom",
+    "name": "As per customer PO (custom schedule)",
+    "creditDays": 15,
+    "milestones": []
+  },
+  {
+    "id": "pt-vapt",
+    "name": "Assessment · 50% Kick-off · 30% Draft Report · 20% Retest & Final Report",
+    "creditDays": 15,
+    "milestones": [
+      {
+        "name": "Kick-off & Scoping",
+        "percent": 50,
+        "dueDays": 0
+      },
+      {
+        "name": "Draft Report Delivery",
+        "percent": 30,
+        "dueDays": 21
+      },
+      {
+        "name": "Retest & Final Report",
+        "percent": 20,
+        "dueDays": 45
+      }
+    ]
+  },
+  {
+    "id": "pt-cert",
+    "name": "Certification · 30% Gap Assessment · 40% Implementation · 30% Audit",
+    "creditDays": 30,
+    "milestones": [
+      {
+        "name": "Gap Assessment",
+        "percent": 30,
+        "dueDays": 15
+      },
+      {
+        "name": "Implementation & Documentation",
+        "percent": 40,
+        "dueDays": 75
+      },
+      {
+        "name": "Certification Audit Support",
+        "percent": 30,
+        "dueDays": 120
+      }
+    ]
+  },
+  {
+    "id": "pt-quarterly",
+    "name": "Managed Service · Quarterly in Advance (12 months)",
+    "creditDays": 15,
+    "milestones": [
+      {
+        "name": "Q1 Service Fee",
+        "percent": 25,
+        "dueDays": 0
+      },
+      {
+        "name": "Q2 Service Fee",
+        "percent": 25,
+        "dueDays": 91
+      },
+      {
+        "name": "Q3 Service Fee",
+        "percent": 25,
+        "dueDays": 182
+      },
+      {
+        "name": "Q4 Service Fee",
+        "percent": 25,
+        "dueDays": 273
+      }
+    ]
+  },
+  {
+    "id": "pt-monthly",
+    "name": "Retainer · Monthly in Advance (12 months)",
+    "creditDays": 10,
+    "milestones": [
+      {
+        "name": "Month 1",
+        "percent": 8.33,
+        "dueDays": 0
+      },
+      {
+        "name": "Month 2",
+        "percent": 8.33,
+        "dueDays": 30
+      },
+      {
+        "name": "Month 3",
+        "percent": 8.33,
+        "dueDays": 60
+      },
+      {
+        "name": "Month 4",
+        "percent": 8.33,
+        "dueDays": 90
+      },
+      {
+        "name": "Month 5",
+        "percent": 8.33,
+        "dueDays": 120
+      },
+      {
+        "name": "Month 6",
+        "percent": 8.33,
+        "dueDays": 150
+      },
+      {
+        "name": "Month 7",
+        "percent": 8.33,
+        "dueDays": 180
+      },
+      {
+        "name": "Month 8",
+        "percent": 8.33,
+        "dueDays": 210
+      },
+      {
+        "name": "Month 9",
+        "percent": 8.33,
+        "dueDays": 240
+      },
+      {
+        "name": "Month 10",
+        "percent": 8.33,
+        "dueDays": 270
+      },
+      {
+        "name": "Month 11",
+        "percent": 8.33,
+        "dueDays": 300
+      },
+      {
+        "name": "Month 12",
+        "percent": 8.37,
+        "dueDays": 330
+      }
+    ]
+  },
+  {
+    "id": "pt-50-50",
+    "name": "50% Advance · 50% on Completion",
+    "creditDays": 15,
+    "milestones": [
+      {
+        "name": "Advance on Kick-off",
+        "percent": 50,
+        "dueDays": 0
+      },
+      {
+        "name": "On Completion & Sign-off",
+        "percent": 50,
+        "dueDays": 45
+      }
+    ]
+  },
+  {
+    "id": "pt-training",
+    "name": "100% on Training Delivery · Net 15",
+    "creditDays": 15,
+    "milestones": [
+      {
+        "name": "Training Delivery",
+        "percent": 100,
+        "dueDays": 14
+      }
+    ]
+  },
+  {
+    "id": "pt-adv100",
+    "name": "100% Advance",
+    "creditDays": 7,
+    "milestones": [
+      {
+        "name": "Advance",
+        "percent": 100,
+        "dueDays": 0
+      }
+    ]
+  }
+]

@@ -1,0 +1,43 @@
+import { Navigate, Route, Routes } from 'react-router-dom';
+import EmptyState from '../components/ui/EmptyState';
+import DashboardPage from '../features/dashboard/pages/DashboardPage';
+import RemindersPage from '../features/invoice-reminders/pages/RemindersPage';
+import PaymentReceivedRoutes from '../features/payments-received/routes';
+import ProformaInvoiceRoutes from '../features/proforma-invoices/routes';
+import PurchaseOrderRoutes from '../features/purchase-orders/routes';
+import SalesInvoiceRoutes from '../features/sales-invoices/routes';
+import SalesOrderRoutes from '../features/sales-orders/routes';
+import PrintDocumentPage from '../features/sales-shared/pages/PrintDocumentPage';
+import ServiceCataloguePage from '../features/service-catalogue/pages/ServiceCataloguePage';
+import AppShell from './AppShell';
+
+/** Each feature owns its sub-routes; register it here with a path prefix. */
+export default function AppRoutes() {
+  return (
+    <Routes>
+      {/* Printable documents render without the app shell. */}
+      <Route path="print/:type/:id" element={<PrintDocumentPage />} />
+
+      <Route element={<AppShell />}>
+        <Route index element={<Navigate to="/dashboard" replace />} />
+        <Route path="dashboard" element={<DashboardPage />} />
+
+        <Route path="sales">
+          <Route index element={<Navigate to="customer-po" replace />} />
+          <Route path="customer-po/*" element={<PurchaseOrderRoutes />} />
+          <Route path="orders/*" element={<SalesOrderRoutes />} />
+          <Route path="proforma-invoices/*" element={<ProformaInvoiceRoutes />} />
+          <Route path="payments/*" element={<PaymentReceivedRoutes />} />
+          <Route path="invoices/*" element={<SalesInvoiceRoutes />} />
+          <Route path="reminders" element={<RemindersPage />} />
+        </Route>
+        <Route path="services" element={<ServiceCataloguePage />} />
+
+        {/* Old address of the PO module. */}
+        <Route path="purchase-orders/*" element={<Navigate to="/sales/customer-po" replace />} />
+
+        <Route path="*" element={<EmptyState icon="alert" title="Page not found" message="This page does not exist yet." />} />
+      </Route>
+    </Routes>
+  );
+}

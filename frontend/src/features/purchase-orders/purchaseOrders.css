@@ -1,0 +1,246 @@
+/* Customer PO – editable grids (items + billing milestones). Shared layout lives in sales-shared/sales.css. */
+.grid-table {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #fff;
+  overflow: hidden;
+}
+.grid-table__head,
+.grid-table__row,
+.grid-table__foot {
+  display: grid;
+  gap: 6px;
+  align-items: center;
+  padding: 6px 10px;
+}
+.grid-table__head {
+  padding-block: 8px;
+  background: var(--primary-soft);
+  color: var(--primary-dark);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.grid-table__row {
+  border-top: 1px solid var(--border);
+}
+.grid-table__row .control {
+  height: 30px;
+  padding: 0 7px;
+  font-size: 12.5px;
+  border-radius: 7px;
+}
+.grid-table__foot {
+  border-top: 1px solid var(--border);
+  background: var(--surface-sunken);
+  font-size: 12.5px;
+}
+.grid-table__foot.is-ok .ms-status {
+  color: var(--green-dark);
+}
+.grid-table__foot.is-off .ms-status,
+.grid-table__foot.is-off strong.num {
+  color: var(--coral);
+}
+.grid-table__empty {
+  padding: 16px 12px;
+  border-top: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 12.5px;
+  text-align: center;
+}
+.ms-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+/* # · item · SAC · qty/unit · term · A · B · C · GST · total · del */
+.items-grid--breakup {
+  grid-template-columns: 22px minmax(230px, 1fr) 64px 78px 54px 92px 78px 92px 58px 104px 26px;
+}
+/* # · item · SAC · qty/unit · term · rate · GST · amount · del */
+.items-grid--rate {
+  grid-template-columns: 22px minmax(260px, 1fr) 64px 78px 54px 100px 58px 110px 26px;
+}
+.grid-table__row.items-grid {
+  align-items: start;
+}
+.grid-table__row.items-grid .items__no {
+  line-height: 30px;
+}
+.items-grid .items__right small {
+  display: block;
+  color: var(--text-muted);
+  font-size: 10.5px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+.grid-table__row.items-grid > .items__right {
+  padding-top: 7px;
+}
+.num-input {
+  text-align: right;
+}
+.svc-cell {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+.svc-cell__pair {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: 4px;
+}
+.svc-cell__pair .control {
+  font-size: 11.5px !important;
+}
+
+/* milestone tools: basis toggle + instalment generator */
+.ms-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px dashed var(--primary-light);
+  border-radius: 10px;
+  background: var(--primary-soft);
+}
+.ms-tools__field {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--primary-dark);
+}
+.ms-tools .control {
+  height: 30px;
+  font-size: 12px;
+}
+.ms-tools__label {
+  width: 210px;
+}
+.ms-tools__count {
+  width: 64px;
+}
+.ms-tools__hint {
+  flex-basis: 100%;
+  color: var(--text-muted);
+  font-size: 11px;
+}
+.ms-balance {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.ms-balance > div {
+  display: flex;
+  flex-direction: column;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: #fff;
+}
+.ms-balance small {
+  color: var(--text-muted);
+  font-size: 10.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.ms-balance strong {
+  font-size: 13.5px;
+}
+.ms-balance .is-off strong {
+  color: var(--coral);
+}
+.ms-balance .is-ok strong {
+  color: var(--green-dark);
+}
+.grid-table__row .svc-cell__pick {
+  background: var(--primary-soft);
+  border-color: transparent;
+  color: var(--primary-dark);
+  font-weight: 600;
+}
+/* # · milestone · amount or % · share · GST · total · due · del */
+.ms-grid {
+  grid-template-columns: 22px minmax(200px, 1fr) 120px 64px 96px 116px 136px 26px;
+}
+.ms-share {
+  color: var(--text-muted);
+  font-size: 11.5px;
+  text-align: right;
+}
+.ms-list {
+  max-height: 420px;
+  overflow-y: auto;
+}
+
+.items__no {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+.items__right {
+  text-align: right;
+  font-weight: 600;
+  font-size: 12.5px;
+  white-space: nowrap;
+}
+.items__del {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--coral);
+}
+.items__del:hover:not(:disabled) {
+  background: var(--coral-soft);
+}
+.items__del:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+.items__error {
+  color: var(--coral);
+  font-size: 12px;
+}
+.is-invalid {
+  border-color: var(--coral) !important;
+  box-shadow: 0 0 0 3px var(--coral-soft);
+}
+
+.pct-input {
+  position: relative;
+}
+.pct-input .control {
+  padding-right: 22px !important;
+}
+.pct-input i {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-style: normal;
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+
+@media (max-width: 800px) {
+  .grid-table {
+    overflow-x: auto;
+  }
+  .grid-table__head,
+  .grid-table__row,
+  .grid-table__foot {
+    min-width: 980px;
+  }
+}

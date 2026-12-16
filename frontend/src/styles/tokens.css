@@ -1,0 +1,62 @@
+:root {
+  /* brand — taken from the SecMyIT shield: sky blue + deep navy */
+  --navy: #1b2540;
+  --navy-raised: #2a3656;
+  --navy-text: #a9bad3;
+  --primary: #1a8fd1;
+  --primary-dark: #0f4c8a;
+  --primary-light: #7cc3ea;
+  --primary-soft: #e6f4fb;
+  --primary-gradient: linear-gradient(135deg, #0f4c8a, #1a8fd1);
+
+  /* surfaces */
+  --bg: #eef2fa;
+  --surface: #ffffff;
+  --surface-sunken: #f4f7fd;
+  --border: #e8edf5;
+  --border-strong: #d5ddeb;
+
+  /* text */
+  --text: #1f2a44;
+  --text-muted: #66738d;
+  --text-faint: #9ba7bd;
+
+  /* status colours */
+  --green: #1fa75d;
+  --green-soft: #def4e7;
+  --green-dark: #17743f;
+  --orange: #f0a020;
+  --orange-soft: #fdf0d8;
+  --purple: #8a5cf5;
+  --purple-soft: #efe8fe;
+  --coral: #ef5a5a;
+  --coral-soft: #fde8e8;
+  --neutral: #7c8aa0;
+  --neutral-soft: #eaeff6;
+  --teal: #1fc2ac;
+  --teal-soft: #dcf7f2;
+  --radius-xl: 20px;
+
+  /* shape */
+  --radius-sm: 8px;
+  --radius: 12px;
+  --radius-lg: 16px;
+  --shadow-sm: 0 1px 2px rgba(15, 39, 71, 0.06);
+  --shadow: 0 8px 24px -12px rgba(15, 39, 71, 0.25), 0 1px 3px rgba(15, 39, 71, 0.06);
+  --shadow-lg: 0 28px 64px -14px rgba(15, 39, 71, 0.45);
+
+  /* type */
+  --font-body: 'Inter', 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: var(--font-body);
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --sidebar-width: 232px;
+  --header-height: 58px;
+}

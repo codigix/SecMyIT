@@ -1,0 +1,16 @@
+{
+  "name": "ledgerly-backend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Account Management ERP - backend API (JSON file storage)",
+  "scripts": {
+    "dev": "node --watch src/server.js",
+    "start": "node src/server.js",
+    "seed": "node src/database/seed.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.2"
+  }
+}

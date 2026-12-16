@@ -1,0 +1,13 @@
+.shell {
+  min-height: 100%;
+  background: var(--bg);
+}
+.shell__body {
+  margin-left: var(--sidebar-width);
+  min-height: 100vh;
+  transition: margin 0.25s var(--ease);
+}
+.shell__main {
+  width: 100%;
+  padding: 20px clamp(18px, 2.4vw, 30px) 48px;
+}

@@ -1,0 +1,31 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+.card__head {
+  background: linear-gradient(90deg, #fff 60%, var(--primary-soft));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: 13px 18px;
+  border-bottom: 1px solid var(--border);
+}
+.card__title {
+  font-size: 14px;
+  font-weight: 700;
+}
+.card__sub {
+  margin-top: 2px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+.card__body {
+  flex: 1;
+  padding: 18px;
+}

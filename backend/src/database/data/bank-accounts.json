@@ -1,0 +1,16 @@
+[
+  {
+    "id": "ba-hdfc",
+    "bankName": "HDFC Bank",
+    "accountName": "SecMyIT – Current Account",
+    "accountMasked": "XXXX 4821",
+    "ifsc": "HDFC0001234"
+  },
+  {
+    "id": "ba-icici",
+    "bankName": "ICICI Bank",
+    "accountName": "SecMyIT – Collections",
+    "accountMasked": "XXXX 7730",
+    "ifsc": "ICIC0005678"
+  }
+]

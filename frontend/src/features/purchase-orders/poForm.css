@@ -1,0 +1,291 @@
+/* Customer PO form — full-screen, single page, numbered section cards + sticky step nav. */
+
+/* Fill the content area only: the app sidebar stays visible and usable on the left. */
+.drawer-overlay:has(> .drawer--full) {
+  left: var(--sidebar-width);
+  background: transparent;
+}
+.drawer--full {
+  border-radius: 0;
+  border-left: 1px solid var(--border);
+  box-shadow: none;
+}
+.drawer--full .drawer__head {
+  padding: 18px max(32px, calc((100% - 1400px) / 2 + 32px)) 16px;
+  border-bottom: 1px solid var(--border);
+}
+.drawer--full .drawer__head h2 {
+  font-size: 22px;
+}
+.drawer--full .drawer__head p {
+  font-size: 13.5px;
+}
+.drawer--full .drawer__body {
+  padding: 0 32px 32px;
+  background: var(--surface-sunken);
+}
+.drawer--full .drawer__foot {
+  padding: 14px 32px;
+  box-shadow: 0 -6px 18px -12px rgba(15, 39, 71, 0.25);
+}
+
+.po-foot {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* layout: step nav | sections */
+.po-form {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 28px;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding-top: 24px;
+  counter-reset: po-section;
+}
+
+/* ---------- step nav ---------- */
+.po-nav {
+  position: sticky;
+  top: 24px;
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+.po-nav__progress {
+  padding: 0 8px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+.po-nav__progress b {
+  color: var(--text);
+}
+.po-nav__bar {
+  height: 5px;
+  margin: 6px 8px 10px;
+  border-radius: 99px;
+  background: var(--border);
+  overflow: hidden;
+}
+.po-nav__bar span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--green);
+  transition: width 0.3s var(--ease);
+}
+.po-nav__item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 9px 8px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+}
+.po-nav__item:hover {
+  background: var(--surface-sunken);
+  color: var(--text);
+}
+.po-nav__item.is-active {
+  background: var(--primary-soft);
+  color: var(--primary-dark);
+  font-weight: 600;
+}
+.po-nav__num {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border: 1.5px solid var(--border-strong);
+  border-radius: 50%;
+  background: var(--surface);
+  font-size: 12px;
+  font-weight: 700;
+}
+.po-nav__item.is-active .po-nav__num {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: #fff;
+}
+.po-nav__item.is-done .po-nav__num {
+  border-color: var(--green);
+  background: var(--green);
+  color: #fff;
+}
+.po-nav__item.is-error .po-nav__num {
+  border-color: var(--coral);
+  background: var(--coral);
+  color: #fff;
+}
+.po-nav__item.is-error .po-nav__label {
+  color: var(--coral);
+}
+.po-nav__label {
+  flex: 1;
+  min-width: 0;
+}
+.po-nav__count {
+  min-width: 22px;
+  padding: 1px 7px;
+  border-radius: 99px;
+  background: var(--surface-sunken);
+  font-size: 11.5px;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* ---------- section cards ---------- */
+.po-sections.dform {
+  gap: 20px;
+  padding-top: 0;
+}
+.po-card {
+  counter-increment: po-section;
+  scroll-margin-top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 0 24px 24px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+.po-card .fsection {
+  gap: 18px;
+}
+/* card header: the section's first title, numbered */
+.po-card > .fsection:first-child > .fsection__title {
+  margin: 0 -24px;
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--border);
+  border-radius: var(--radius) var(--radius) 0 0;
+  background: linear-gradient(180deg, #fbfcfe, var(--surface));
+}
+.po-card .fsection__title > div:first-child {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.po-card > .fsection:first-child > .fsection__title h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 16px;
+}
+.po-card > .fsection:first-child > .fsection__title h3::before {
+  content: counter(po-section);
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  background: var(--primary-gradient);
+  color: #fff;
+  font-size: 13px;
+}
+.po-card > .fsection:first-child > .fsection__title span {
+  padding-left: 36px;
+  font-size: 12.5px;
+}
+
+/* roomier inputs in the main field grids (item / milestone grids keep their compact rows) */
+.po-card .form-grid {
+  gap: 18px 20px;
+}
+.po-card .form-grid .field__label {
+  font-size: 12.5px;
+}
+.po-card .form-grid .control {
+  height: 40px;
+  font-size: 14px;
+}
+.po-card .form-grid .control--area {
+  height: auto;
+  padding-top: 9px;
+  padding-bottom: 9px;
+}
+.po-card .form-split {
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 24px;
+}
+.po-card .form-split .control--area {
+  font-size: 13.5px;
+}
+
+.po-terms {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+.po-terms .control--area {
+  height: auto;
+  font-size: 13.5px;
+}
+
+/* ---------- smaller screens ---------- */
+@media (max-width: 1100px) {
+  .po-form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .po-nav {
+    position: static;
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+  .po-nav__progress,
+  .po-nav__bar {
+    display: none;
+  }
+  .po-nav__item {
+    width: auto;
+  }
+  .po-card .form-grid {
+    --cols: 2 !important;
+  }
+  .po-card .form-grid > [style*='span 2'],
+  .po-card .form-grid > [style*='span 3'],
+  .po-card .form-grid > [style*='span 4'] {
+    grid-column: 1 / -1 !important;
+  }
+  .po-terms,
+  .po-card .form-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 700px) {
+  .drawer--full .drawer__body {
+    padding: 0 14px 20px;
+  }
+  .po-card {
+    padding: 0 14px 16px;
+  }
+  .po-card > .fsection:first-child > .fsection__title {
+    margin: 0 -14px;
+    padding: 14px;
+  }
+  .po-card .form-grid {
+    --cols: 1 !important;
+  }
+}

@@ -1,0 +1,42 @@
+/* Service catalogue – practice-area filter chips */
+.cat-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.cat-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface, #fff);
+  color: var(--text-muted);
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.cat-chip b {
+  min-width: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--primary-soft);
+  color: var(--primary-dark);
+  font-size: 10.5px;
+  text-align: center;
+}
+.cat-chip:hover {
+  border-color: var(--primary-light, var(--primary));
+  color: var(--primary-dark);
+}
+.cat-chip.is-active {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: #fff;
+}
+.cat-chip.is-active b {
+  background: rgba(255, 255, 255, 0.25);
+  color: #fff;
+}

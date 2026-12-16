@@ -1,0 +1,1864 @@
+[
+  {
+    "id": "dfff554c-e694-481d-9841-33443a661f3e",
+    "code": "PO-2025-0001",
+    "customerId": "c-prerana",
+    "customerName": "Prerana Co-op Bank Ltd",
+    "customerPoNumber": "Prerana Bank/Head office/IT/25-26/27-371",
+    "engagementName": "Cybersecurity Products – Implementation, Configuration & Support (3 Years)",
+    "engagementType": "Product + Managed Service (Multi-year)",
+    "subject": "Purchase Order for Cybersecurity Product implementation configuration and support",
+    "references": "Revised proposal mail dated 21/06/2025.\nSanction in Board of Directors meeting dated 24/06/2025.",
+    "customerContact": "Chief Executive Officer, Prerana Co-op Bank Ltd · Head Office, Thergaon, Pune · 9075028001 / 02",
+    "pricingMode": "breakup",
+    "milestoneBasis": "amount",
+    "poDate": "2025-06-24",
+    "validityDate": "",
+    "startDate": "2025-06-24",
+    "deliveryDate": "2028-06-23",
+    "currency": "INR",
+    "paymentTermId": "pt-custom",
+    "paymentTermName": "As per customer PO (custom schedule)",
+    "creditDays": 15,
+    "terms": "1. License validity: 3 years.\n2. GST extra as applicable.\n3. Payment: Rs. 28,41,000 advance along with PO; Rs. 3,90,000 after successful product implementation; remaining Rs. 20,53,000 paid in advance quarterly, Rs. 1,71,083.33 for 3 years.\n4. SLA & NDA (Right to Audit) agreement required before implementation.\n5. The PO number must be quoted on all delivery challans, invoices & correspondence. Original invoice to be submitted at the Head Office address.\n6. Commitments: overview presentation in IT Committee / RBI / BOM meetings; compliance support; compliance documentation (configurations, logs, implementation records, hardening reports, cyber security policies); product training to bank staff and cyber security awareness training to staff & directors.",
+    "notes": "Encl: Scope of Product, Services & Work. SOC log retention 180 days as per RBI CSF.",
+    "attachment": null,
+    "items": [
+      {
+        "id": "047bab00-933b-4049-8652-b2acd860502d",
+        "serviceId": "prd-phish",
+        "category": "Security Products (Licence + Support)",
+        "description": "Email Phishing Simulation",
+        "oem": "Sophos Phish Threat",
+        "coverage": "75 Email Addresses",
+        "sac": "997331",
+        "quantity": 75,
+        "unit": "User",
+        "termYears": 3,
+        "unitPrice": 0,
+        "productCost": 245000,
+        "otcCost": 0,
+        "supportCost": 0,
+        "taxPercent": 18,
+        "amount": 245000,
+        "taxAmount": 44100,
+        "lineTotal": 289100
+      },
+      {
+        "id": "596d19f0-33bc-4564-86ab-459784a37e1a",
+        "serviceId": "prd-pam",
+        "category": "Security Products (Licence + Support)",
+        "description": "PAM (Privileged Access Management)",
+        "oem": "Sectona PAM",
+        "coverage": "Firewalls - 17, Servers - 10, Users - 5 (35 devices, 5 users)",
+        "sac": "997331",
+        "quantity": 1,
+        "unit": "Licence",
+        "termYears": 3,
+        "unitPrice": 0,
+        "productCost": 710000,
+        "otcCost": 0,
+        "supportCost": 0,
+        "taxPercent": 18,
+        "amount": 710000,
+        "taxAmount": 127800,
+        "lineTotal": 837800
+      },
+      {
+        "id": "2eeb917f-9140-487b-a420-643f734e268e",
+        "serviceId": "prd-antiphishing",
+        "category": "Security Products (Licence + Support)",
+        "description": "Anti-Phishing Anti-Rogue Monitoring Service",
+        "oem": "TIKAJ Essential Guard",
+        "coverage": "1 Website, 2 Mobile Apps, 1 BIN",
+        "sac": "997331",
+        "quantity": 1,
+        "unit": "Licence",
+        "termYears": 3,
+        "unitPrice": 0,
+        "productCost": 710000,
+        "otcCost": 0,
+        "supportCost": 0,
+        "taxPercent": 18,
+        "amount": 710000,
+        "taxAmount": 127800,
+        "lineTotal": 837800
+      },
+      {
+        "id": "ef95b7fb-c5ea-4efc-b8cf-c6d722e229e8",
+        "serviceId": "svc-soc",
+        "category": "Managed Security Services",
+        "description": "SOC Monitoring Service (24x7)",
+        "oem": "",
+        "coverage": "17 Firewalls, 10 Servers (35 devices)",
+        "sac": "998316",
+        "quantity": 1,
+        "unit": "Lot",
+        "termYears": 3,
+        "unitPrice": 0,
+        "productCost": 0,
+        "otcCost": 0,
+        "supportCost": 1565000,
+        "taxPercent": 18,
+        "amount": 1565000,
+        "taxAmount": 281700,
+        "lineTotal": 1846700
+      },
+      {
+        "id": "2cc53cde-76ab-4235-8e90-2ea1bb51ac01",
+        "serviceId": "mit-noc",
+        "category": "Managed IT Infrastructure",
+        "description": "NOC Monitoring Service (24x7)",
+        "oem": "",
+        "coverage": "17 Firewalls, 10 Servers · single user dashboard",
+        "sac": "998316",
+        "quantity": 1,
+        "unit": "Lot",
+        "termYears": 3,
+        "unitPrice": 0,
+        "productCost": 0,
+        "otcCost": 0,
+        "supportCost": 863000,
+        "taxPercent": 18,
+        "amount": 863000,
+        "taxAmount": 155340,
+        "lineTotal": 1018340
+      },
+      {
+        "id": "7275d13d-b986-45e9-b98c-8dc444e9c650",
+        "serviceId": "mit-ad",
+        "category": "Managed IT Infrastructure",
+        "description": "Active Directory (ADDS Service)",
+        "oem": "",
+        "coverage": "10 Servers / 150 Users · non-comprehensive AD management SLA",
+        "sac": "998316",
+        "quantity": 1,
+        "unit": "Lot",
+        "termYears": 3,
+        "unitPrice": 0,
+        "productCost": 0,
+        "otcCost": 0,
+        "supportCost": 0,
+        "taxPercent": 18,
+        "amount": 0,
+        "taxAmount": 0,
+        "lineTotal": 0
+      },
+      {
+        "id": "c7169abc-9b4b-401c-a9cf-61c5b75f8cc4",
+        "serviceId": "prd-servicedesk",
+        "category": "Security Products (Licence + Support)",
+        "description": "Service Management",
+        "oem": "",
+        "coverage": "170 End Users",
+        "sac": "998316",
+        "quantity": 1,
+        "unit": "Lot",
+        "termYears": 3,
+        "unitPrice": 0,
+        "productCost": 0,
+        "otcCost": 0,
+        "supportCost": 562000,
+        "taxPercent": 18,
+        "amount": 562000,
+        "taxAmount": 101160,
+        "lineTotal": 663160
+      },
+      {
+        "id": "d491ec98-1669-427f-b25e-04175c870ee4",
+        "serviceId": "mit-network",
+        "category": "Managed IT Infrastructure",
+        "description": "Network Management",
+        "oem": "",
+        "coverage": "17 Firewalls",
+        "sac": "998316",
+        "quantity": 1,
+        "unit": "Lot",
+        "termYears": 3,
+        "unitPrice": 0,
+        "productCost": 0,
+        "otcCost": 0,
+        "supportCost": 629000,
+        "taxPercent": 18,
+        "amount": 629000,
+        "taxAmount": 113220,
+        "lineTotal": 742220
+      }
+    ],
+    "subtotal": 5284000,
+    "taxTotal": 951120,
+    "total": 6235120,
+    "milestones": [
+      {
+        "id": "4ccb0ded-af02-483e-aefe-e28c12477e30",
+        "name": "Advance along with PO",
+        "percent": 53.77,
+        "taxableAmount": 2841000,
+        "dueDate": "2025-06-24",
+        "taxAmount": 511380,
+        "amount": 3352380
+      },
+      {
+        "id": "ae33a133-1cec-4d03-9f39-5ccad5764975",
+        "name": "After successful product implementation",
+        "percent": 7.38,
+        "taxableAmount": 390000,
+        "dueDate": "2025-09-30",
+        "taxAmount": 70200,
+        "amount": 460200
+      },
+      {
+        "id": "0c15c3e5-1c69-4ce3-8878-cc00eff731c4",
+        "name": "Quarterly support in advance – Q1 of 12",
+        "percent": 3.24,
+        "taxableAmount": 171083.33,
+        "dueDate": "2025-07-01",
+        "taxAmount": 30795,
+        "amount": 201878.33
+      },
+      {
+        "id": "10db3fc0-6413-4646-b898-1369985f791e",
+        "name": "Quarterly support in advance – Q2 of 12",
+        "percent": 3.24,
+        "taxableAmount": 171083.33,
+        "dueDate": "2025-10-01",
+        "taxAmount": 30795,
+        "amount": 201878.33
+      },
+      {
+        "id": "9e9f5e99-a552-4701-9257-ae0b9d1cf1aa",
+        "name": "Quarterly support in advance – Q3 of 12",
+        "percent": 3.24,
+        "taxableAmount": 171083.33,
+        "dueDate": "2026-01-01",
+        "taxAmount": 30795,
+        "amount": 201878.33
+      },
+      {
+        "id": "2ded621b-6fec-451d-a057-906571bbef8f",
+        "name": "Quarterly support in advance – Q4 of 12",
+        "percent": 3.24,
+        "taxableAmount": 171083.33,
+        "dueDate": "2026-04-01",
+        "taxAmount": 30795,
+        "amount": 201878.33
+      },
+      {
+        "id": "97555ea2-68be-4c29-9bb7-0e01ec0c75e7",
+        "name": "Quarterly support in advance – Q5 of 12",
+        "percent": 3.24,
+        "taxableAmount": 171083.33,
+        "dueDate": "2026-07-01",
+        "taxAmount": 30795,
+        "amount": 201878.33
+      },
+      {
+        "id": "0bc30c15-f724-4196-bbd9-b93cc5013547",
+        "name": "Quarterly support in advance – Q6 of 12",
+        "percent": 3.24,
+        "taxableAmount": 171083.33,
+        "dueDate": "2026-10-01",
+        "taxAmount": 30795,
+        "amount": 201878.33
+      },
+      {
+        "id": "69fa3bcc-9d37-4da8-8024-ebc23031dc81",
+        "name": "Quarterly support in advance – Q7 of 12",
+        "percent": 3.24,
+        "taxableAmount": 171083.33,
+        "dueDate": "2027-01-01",
+        "taxAmount": 30795,
+        "amount": 201878.33
+      },
+      {
+        "id": "e34a983b-37f7-47f5-b7d3-e779bb9cebb9",
+        "name": "Quarterly support in advance – Q8 of 12",
+        "percent": 3.24,
+        "taxableAmount": 171083.33,
+        "dueDate": "2027-04-01",
+        "taxAmount": 30795,
+        "amount": 201878.33
+      },
+      {
+        "id": "16620171-17e0-496f-bb60-1e153e5b1570",
+        "name": "Quarterly support in advance – Q9 of 12",
+        "percent": 3.24,
+        "taxableAmount": 171083.33,
+        "dueDate": "2027-07-01",
+        "taxAmount": 30795,
+        "amount": 201878.33
+      },
+      {
+        "id": "9882ddb5-7ffa-4c0b-be45-6188f4bb8ea9",
+        "name": "Quarterly support in advance – Q10 of 12",
+        "percent": 3.24,
+        "taxableAmount": 171083.33,
+        "dueDate": "2027-10-01",
+        "taxAmount": 30795,
+        "amount": 201878.33
+      },
+      {
+        "id": "4da01642-db1b-4ea1-ba6a-ee15c6fed080",
+        "name": "Quarterly support in advance – Q11 of 12",
+        "percent": 3.24,
+        "taxableAmount": 171083.33,
+        "dueDate": "2028-01-01",
+        "taxAmount": 30795,
+        "amount": 201878.33
+      },
+      {
+        "id": "8b153af8-e993-42e3-9c8b-2fb3e659d66b",
+        "name": "Quarterly support in advance – Q12 of 12",
+        "percent": 3.24,
+        "taxableAmount": 171083.37,
+        "dueDate": "2028-04-01",
+        "taxAmount": 30795,
+        "amount": 201878.37
+      }
+    ],
+    "status": "Submitted",
+    "tracking": [
+      {
+        "status": "Submitted",
+        "note": "Customer PO received and submitted",
+        "at": "2025-06-24T09:30:00.000Z"
+      },
+      {
+        "status": "Sales Order",
+        "note": "SO-2025-0001 created and confirmed",
+        "at": "2025-06-25T10:30:00.000Z"
+      },
+      {
+        "status": "Proforma Invoice",
+        "note": "PI-2025-0001 for Advance along with PO (53.77%) raised",
+        "at": "2025-06-26T11:30:00.000Z"
+      },
+      {
+        "status": "Proforma Invoice",
+        "note": "PI-2025-0001 sent to Prerana Co-op Bank Ltd",
+        "at": "2025-06-27T12:30:00.000Z"
+      },
+      {
+        "status": "Payment",
+        "note": "RCPT-2025-0001: ₹33,52,380.00 received against PI-2025-0001 (Advance along with PO)",
+        "at": "2025-07-08T13:30:00.000Z"
+      },
+      {
+        "status": "Sales Invoice",
+        "note": "INV-2025-0001 for Advance along with PO (53.77%) issued",
+        "at": "2025-07-08T14:30:00.000Z"
+      },
+      {
+        "status": "Proforma Invoice",
+        "note": "PI-2025-0002 for After successful product implementation (7.38%) raised",
+        "at": "2025-09-24T15:30:00.000Z"
+      },
+      {
+        "status": "Proforma Invoice",
+        "note": "PI-2025-0002 sent to Prerana Co-op Bank Ltd",
+        "at": "2025-09-25T16:30:00.000Z"
+      },
+      {
+        "status": "Payment",
+        "note": "RCPT-2025-0002: ₹4,60,200.00 received against PI-2025-0002 (After successful product implementation)",
+        "at": "2025-10-06T17:30:00.000Z"
+      },
+      {
+        "status": "Sales Invoice",
+        "note": "INV-2025-0002 for After successful product implementation (7.38%) issued",
+        "at": "2025-10-06T18:30:00.000Z"
+      },
+      {
+        "status": "Proforma Invoice",
+        "note": "PI-2025-0003 for Quarterly support in advance – Q1 of 12 (3.24%) raised",
+        "at": "2025-10-06T18:30:00.000Z"
+      },
+      {
+        "status": "Proforma Invoice",
+        "note": "PI-2025-0003 sent to Prerana Co-op Bank Ltd",
+        "at": "2025-10-06T18:30:00.000Z"
+      },
+      {
+        "status": "Payment",
+        "note": "RCPT-2025-0003: ₹2,01,878.33 received against PI-2025-0003 (Quarterly support in advance – Q1 of 12)",
+        "at": "2025-10-06T18:30:00.000Z"
+      },
+      {
+        "status": "Sales Invoice",
+        "note": "INV-2025-0003 for Quarterly support in advance – Q1 of 12 (3.24%) issued",
+        "at": "2025-10-06T18:30:00.000Z"
+      },
+      {
+        "status": "Proforma Invoice",
+        "note": "PI-2025-0004 for Quarterly support in advance – Q2 of 12 (3.24%) raised",
+        "at": "2025-10-06T18:30:00.000Z"
+      },
+      {
+        "status": "Proforma Invoice",
+        "note": "PI-2025-0004 sent to Prerana Co-op Bank Ltd",
+        "at": "2025-10-06T18:30:00.000Z"
+      },
+      {
+        "status": "Payment",
+        "note": "RCPT-2025-0004: ₹2,01,878.33 received against PI-2025-0004 (Quarterly support in advance – Q2 of 12)",
+        "at": "2025-10-07T18:30:00.000Z"
+      },
+      {
+        "status": "Sales Invoice",
+        "note": "INV-2025-0004 for Quarterly support in advance – Q2 of 12 (3.24%) issued",
+        "at": "2025-10-07T18:30:00.000Z"
+      },
+      {
+        "status": "Proforma Invoice",
+        "note": "PI-2025-0005 for Quarterly support in advance – Q3 of 12 (3.24%) raised",
+        "at": "2025-12-26T18:30:00.000Z"
+      },
+      {
+        "status": "Proforma Invoice",
+        "note": "PI-2025-0005 sent to Prerana Co-op Bank Ltd",
+        "at": "2025-12-27T18:30:00.000Z"
+      },
+      {
+        "status": "Payment",
+        "note": "RCPT-2026-0005: ₹2,01,878.33 received against PI-2025-0005 (Quarterly support in advance – Q3 of 12)",
+        "at": "2026-01-07T18:30:00.000Z"
+      },
+      {
+        "status": "Sales Invoice",
+        "note": "INV-2026-0005 for Quarterly support in advance – Q3 of 12 (3.24%) issued",
+        "at": "2026-01-07T18:30:00.000Z"
+      },
+      {
+        "status": "Proforma Invoice",
+        "note": "PI-2026-0006 for Quarterly support in advance – Q4 of 12 (3.24%) raised",
+        "at": "2026-03-26T18:30:00.000Z"
+      },
+      {
+        "status": "Proforma Invoice",
+        "note": "PI-2026-0006 sent to Prerana Co-op Bank Ltd",
+        "at": "2026-03-27T18:30:00.000Z"
+      },
+      {
+        "status": "Payment",
+        "note": "RCPT-2026-0006: ₹2,01,878.33 received against PI-2026-0006 (Quarterly support in advance – Q4 of 12)",
+        "at": "2026-04-07T18:30:00.000Z"
+      },
+      {
+        "status": "Sales Invoice",
+        "note": "INV-2026-0006 for Quarterly support in advance – Q4 of 12 (3.24%) issued",
+        "at": "2026-04-07T18:30:00.000Z"
+      },
+      {
+        "status": "Proforma Invoice",
+        "note": "PI-2026-0007 for Quarterly support in advance – Q5 of 12 (3.24%) raised",
+        "at": "2026-06-25T18:30:00.000Z"
+      },
+      {
+        "status": "Proforma Invoice",
+        "note": "PI-2026-0007 sent to Prerana Co-op Bank Ltd",
+        "at": "2026-06-26T18:30:00.000Z"
+      },
+      {
+        "status": "Payment",
+        "note": "RCPT-2026-0007: ₹2,01,878.33 received against PI-2026-0007 (Quarterly support in advance – Q5 of 12)",
+        "at": "2026-07-07T18:30:00.000Z"
+      },
+      {
+        "status": "Sales Invoice",
+        "note": "INV-2026-0007 for Quarterly support in advance – Q5 of 12 (3.24%) issued",
+        "at": "2026-07-07T18:30:00.000Z"
+      },
+      {
+        "status": "Proforma Invoice",
+        "note": "PI-2026-0008 for Quarterly support in advance – Q6 of 12 (3.24%) raised",
+        "at": "2026-09-25T18:30:00.000Z"
+      },
+      {
+        "status": "Proforma Invoice",
+        "note": "PI-2026-0008 sent to Prerana Co-op Bank Ltd",
+        "at": "2026-09-26T18:30:00.000Z"
+      },
+      {
+        "status": "Payment",
+        "note": "RCPT-2026-0008: ₹1,00,000.00 received against PI-2026-0008 (Quarterly support in advance – Q6 of 12)",
+        "at": "2026-10-07T18:30:00.000Z"
+      }
+    ],
+    "createdAt": "2025-06-24T09:30:00.000Z",
+    "updatedAt": "2025-06-24T09:30:00.000Z"
+  },
+  {
+    "id": "64b0b728-6236-4cef-8c51-a9a785edfc6a",
+    "code": "PO-2025-0002",
+    "customerId": "c-vishwas",
+    "customerName": "Vishwas Co-op Bank Ltd",
+    "customerPoNumber": "HO/IT/159/2025-26",
+    "engagementName": "IT Products with OTC and 3-Year Management & Support",
+    "engagementType": "Product + Managed Service (Multi-year)",
+    "subject": "P.O. For IT Products",
+    "references": "1) As per your revised quotation dt. 20.10.2025.\n2) Meeting held in head office on 18.10.2025 regarding Information Technology Services of your firm to the bank.",
+    "customerContact": "Swapnil Subhash Yeola, IT Manager · 8380010880 · swapnil.yeola@vishwasbank.com\nSachin Omkar Makode, Sr. Manager IT · 8380016407 · sachin.makode@vishwasbank.com",
+    "pricingMode": "breakup",
+    "milestoneBasis": "amount",
+    "poDate": "2025-10-27",
+    "validityDate": "",
+    "startDate": "2025-10-27",
+    "deliveryDate": "2028-10-26",
+    "currency": "INR",
+    "paymentTermId": "pt-custom",
+    "paymentTermName": "As per customer PO (custom schedule)",
+    "creditDays": 15,
+    "terms": "1. Bank will transfer Rs. 48,36,000 + GST 18% Rs. 8,70,480 = Rs. 57,06,480 (Rupees Fifty Seven Lakhs Six Thousand Four Hundred Eighty only) for IT services maintenance for 3 years.\n2. Comply with vendor risk management under RBI CSF (Graded Approach circular 31/12/2019, DCBS.CO.PCB.Cir.No1/18.01.000/2018-19); future RBI updates to be provided free of cost.\n3-6. Services delivered in time with assured service levels; periodic reports; monthly review reports; resources deployed when necessary.\n7. Sign NDA and Service Level Agreement (SLA); police verification for all deployed resources.\n8-10. Resources abide by the code of conduct, no claim of permanency; maintenance of deployed servers, services and products is the vendor's responsibility.\n11-12. Governed by the laws of India; amendments in writing; acceptance of the work order in writing.\n13-16. Submit bank details for RTGS. No travelling, stay, food or other allowances; no additional charges for any delay.",
+    "notes": "Scope: Managed cyber security (SOC, email security & anti-phishing, endpoint & server security, DLP & DCT, PAM, incident management) and managed IT infrastructure (NOC, managed server & network, AD & file server, patch & asset management, backup & DR). Payment schedule is not specified in the PO — milestones set as agreed.",
+    "attachment": null,
+    "items": [
+      {
+        "id": "b48fdaba-2579-43ee-8bb1-44e895e93813",
+        "serviceId": "prd-antiphishing",
+        "category": "Security Products (Licence + Support)",
+        "description": "Anti-Phishing & Anti-Rogue Protection",
+        "oem": "TIKAJ Essential Guard",
+        "coverage": "Web - 1, Domain - 1, BIN - 1, Mobile App - 1 Android + 1 iOS",
+        "sac": "997331",
+        "quantity": 1,
+        "unit": "Licence",
+        "termYears": 3,
+        "unitPrice": 0,
+        "productCost": 700000,
+        "otcCost": 25000,
+        "supportCost": 25000,
+        "taxPercent": 18,
+        "amount": 750000,
+        "taxAmount": 135000,
+        "lineTotal": 885000
+      },
+      {
+        "id": "1b70683d-9fab-42db-9d75-d21f69ce5100",
+        "serviceId": "prd-patch",
+        "category": "Security Products (Licence + Support)",
+        "description": "Patch Management System",
+        "oem": "ManageEngine Patch Manager Plus",
+        "coverage": "Server - 5, Endpoint - 130",
+        "sac": "997331",
+        "quantity": 1,
+        "unit": "Licence",
+        "termYears": 3,
+        "unitPrice": 0,
+        "productCost": 549998,
+        "otcCost": 25000,
+        "supportCost": 25000,
+        "taxPercent": 18,
+        "amount": 599998,
+        "taxAmount": 107999.64,
+        "lineTotal": 707997.64
+      },
+      {
+        "id": "63dc46e9-29b3-4d1a-9f27-b85fa22787b5",
+        "serviceId": "prd-asset",
+        "category": "Security Products (Licence + Support)",
+        "description": "Asset Management System",
+        "oem": "ManageEngine IT Asset Management",
+        "coverage": "Users - 5, Endpoint - 150",
+        "sac": "997331",
+        "quantity": 1,
+        "unit": "Licence",
+        "termYears": 3,
+        "unitPrice": 0,
+        "productCost": 570449,
+        "otcCost": 25000,
+        "supportCost": 25000,
+        "taxPercent": 18,
+        "amount": 620449,
+        "taxAmount": 111680.82,
+        "lineTotal": 732129.82
+      },
+      {
+        "id": "30224411-72b0-4e35-8a48-00fc2f88b878",
+        "serviceId": "prd-servicedesk",
+        "category": "Security Products (Licence + Support)",
+        "description": "Incident Management",
+        "oem": "ManageEngine ServiceDesk Plus",
+        "coverage": "Users - 5, 150 Endpoints",
+        "sac": "997331",
+        "quantity": 1,
+        "unit": "Licence",
+        "termYears": 3,
+        "unitPrice": 0,
+        "productCost": 530149,
+        "otcCost": 25000,
+        "supportCost": 25000,
+        "taxPercent": 18,
+        "amount": 580149,
+        "taxAmount": 104426.82,
+        "lineTotal": 684575.82
+      },
+      {
+        "id": "2e7ac37e-6acf-4fab-a8fa-5fb9d1fdc115",
+        "serviceId": "prd-dlp",
+        "category": "Security Products (Licence + Support)",
+        "description": "Data Loss Prevention (DLP)",
+        "oem": "ManageEngine Endpoint DLP Plus",
+        "coverage": "Server - 5, Endpoint - 130",
+        "sac": "997331",
+        "quantity": 1,
+        "unit": "Licence",
+        "termYears": 3,
+        "unitPrice": 0,
+        "productCost": 545897,
+        "otcCost": 25000,
+        "supportCost": 25000,
+        "taxPercent": 18,
+        "amount": 595897,
+        "taxAmount": 107261.46,
+        "lineTotal": 703158.46
+      },
+      {
+        "id": "145418c9-41ce-4bbf-b0fe-23f93a6e1b3d",
+        "serviceId": "prd-dct",
+        "category": "Security Products (Licence + Support)",
+        "description": "Data Classification & Tagging (DCT)",
+        "oem": "Klassify Data Classification Suite",
+        "coverage": "Endpoint - 130",
+        "sac": "997331",
+        "quantity": 130,
+        "unit": "Endpoint",
+        "termYears": 3,
+        "unitPrice": 0,
+        "productCost": 553507,
+        "otcCost": 25000,
+        "supportCost": 25000,
+        "taxPercent": 18,
+        "amount": 603507,
+        "taxAmount": 108631.26,
+        "lineTotal": 712138.26
+      },
+      {
+        "id": "7f92bff0-39b0-4279-8f22-51de7df45256",
+        "serviceId": "prd-phish",
+        "category": "Security Products (Licence + Support)",
+        "description": "Email Phishing Simulation (60 Emails)",
+        "oem": "Sophos Phish Threat",
+        "coverage": "Email - 60",
+        "sac": "997331",
+        "quantity": 60,
+        "unit": "User",
+        "termYears": 3,
+        "unitPrice": 0,
+        "productCost": 150000,
+        "otcCost": 25000,
+        "supportCost": 25000,
+        "taxPercent": 18,
+        "amount": 200000,
+        "taxAmount": 36000,
+        "lineTotal": 236000
+      },
+      {
+        "id": "6b41ba8b-7832-42cb-993c-13ad2f7d66ed",
+        "serviceId": "prd-pam",
+        "category": "Security Products (Licence + Support)",
+        "description": "Privileged Access Management (PAM)",
+        "oem": "Sectona PAM",
+        "coverage": "Firewall - 19, Server - 5 (3 AWS, 2 New), IT User Count - 5",
+        "sac": "997331",
+        "quantity": 1,
+        "unit": "Licence",
+        "termYears": 3,
+        "unitPrice": 0,
+        "productCost": 836000,
+        "otcCost": 25000,
+        "supportCost": 25000,
+        "taxPercent": 18,
+        "amount": 886000,
+        "taxAmount": 159480,
+        "lineTotal": 1045480
+      }
+    ],
+    "subtotal": 4836000,
+    "taxTotal": 870480,
+    "total": 5706480,
+    "milestones": [
+      {
+        "id": "2bbeb084-b25d-43c1-a0c1-3c947d41076f",
+        "name": "Product licences + OTC on implementation",
+        "percent": 95.86,
+        "taxableAmount": 4636000,
+        "dueDate": "2025-12-15",
+        "taxAmount": 834480,
+        "amount": 5470480
+      },
+      {
+        "id": "c0725926-8c37-4053-a1c7-f26b642d5d1f",
+        "name": "Management & Support – Year 1",
+        "percent": 1.38,
+        "taxableAmount": 66666.67,
+        "dueDate": "2025-12-15",
+        "taxAmount": 12000,
+        "amount": 78666.67
+      },
+      {
+        "id": "ab53ada6-7a92-462a-8942-03d958f553d5",
+        "name": "Management & Support – Year 2",
+        "percent": 1.38,
+        "taxableAmount": 66666.67,
+        "dueDate": "2026-10-27",
+        "taxAmount": 12000,
+        "amount": 78666.67
+      },
+      {
+        "id": "ac9cddcc-2b4f-4a52-a10d-1a87a89e182c",
+        "name": "Management & Support – Year 3",
+        "percent": 1.38,
+        "taxableAmount": 66666.66,
+        "dueDate": "2027-10-27",
+        "taxAmount": 12000,
+        "amount": 78666.66
+      }
+    ],
+    "status": "Submitted",
+    "tracking": [
+      {
+        "status": "Submitted",
+        "note": "Customer PO received and submitted",
+        "at": "2025-10-27T09:30:00.000Z"
+      },
+      {
+        "status": "Sales Order",
+        "note": "SO-2025-0002 created and confirmed",
+        "at": "2025-10-29T10:30:00.000Z"
+      },
+      {
+        "status": "Proforma Invoice",
+        "note": "PI-2025-0009 for Product licences + OTC on implementation (95.86%) raised",
+        "at": "2025-12-10T11:30:00.000Z"
+      },
+      {
+        "status": "Proforma Invoice",
+        "note": "PI-2025-0009 sent to Vishwas Co-op Bank Ltd",
+        "at": "2025-12-11T12:30:00.000Z"
+      },
+      {
+        "status": "Payment",
+        "note": "RCPT-2026-0009: ₹54,70,480.00 received against PI-2025-0009 (Product licences + OTC on implementation)",
+        "at": "2026-01-20T13:30:00.000Z"
+      },
+      {
+        "status": "Sales Invoice",
+        "note": "INV-2026-0008 for Product licences + OTC on implementation (95.86%) issued",
+        "at": "2026-01-21T14:30:00.000Z"
+      },
+      {
+        "status": "Proforma Invoice",
+        "note": "PI-2025-0010 for Management & Support – Year 1 (1.38%) raised",
+        "at": "2026-01-21T15:30:00.000Z"
+      },
+      {
+        "status": "Proforma Invoice",
+        "note": "PI-2025-0010 sent to Vishwas Co-op Bank Ltd",
+        "at": "2026-01-21T16:30:00.000Z"
+      },
+      {
+        "status": "Payment",
+        "note": "RCPT-2026-0010: ₹78,666.67 received against PI-2025-0010 (Management & Support – Year 1)",
+        "at": "2026-01-21T17:30:00.000Z"
+      },
+      {
+        "status": "Sales Invoice",
+        "note": "INV-2026-0009 for Management & Support – Year 1 (1.38%) issued",
+        "at": "2026-01-21T18:30:00.000Z"
+      },
+      {
+        "status": "Proforma Invoice",
+        "note": "PI-2026-0011 for Management & Support – Year 2 (1.38%) raised",
+        "at": "2026-10-20T18:30:00.000Z"
+      },
+      {
+        "status": "Proforma Invoice",
+        "note": "PI-2026-0011 sent to Vishwas Co-op Bank Ltd",
+        "at": "2026-10-21T18:30:00.000Z"
+      }
+    ],
+    "createdAt": "2025-10-27T09:30:00.000Z",
+    "updatedAt": "2025-10-27T09:30:00.000Z"
+  },
+  {
+    "id": "fe3a312a-2ee8-4e9d-96a9-eaf1142cb982",
+    "code": "PO-2026-0003",
+    "customerId": "c-evergreen",
+    "customerName": "Evergreen Pharma",
+    "customerPoNumber": "EVG/IT/26/0412",
+    "engagementName": "Security Awareness Training & Phishing Simulation",
+    "engagementType": "Training & Awareness",
+    "subject": "",
+    "references": "",
+    "customerContact": "",
+    "pricingMode": "rate",
+    "milestoneBasis": "percent",
+    "poDate": "2026-09-12",
+    "validityDate": "2026-12-11",
+    "startDate": "2026-09-15",
+    "deliveryDate": "2026-10-15",
+    "currency": "INR",
+    "paymentTermId": "pt-training",
+    "paymentTermName": "100% on Training Delivery · Net 15",
+    "creditDays": 15,
+    "terms": "Fees are fixed for the PO validity. GST @18% extra. Out-of-scope work billed on man-day rates. Reports are confidential to the client. Disputes subject to Pune jurisdiction.",
+    "notes": "",
+    "attachment": null,
+    "items": [
+      {
+        "id": "4360bdd4-a027-4082-aecc-566aebef4bfe",
+        "serviceId": "svc-awareness",
+        "category": "Security Awareness & Training",
+        "description": "Security Awareness Training",
+        "oem": "",
+        "coverage": "",
+        "sac": "999293",
+        "quantity": 250,
+        "unit": "Seat",
+        "termYears": 0,
+        "unitPrice": 1200,
+        "productCost": 0,
+        "otcCost": 0,
+        "supportCost": 0,
+        "taxPercent": 18,
+        "amount": 300000,
+        "taxAmount": 54000,
+        "lineTotal": 354000
+      },
+      {
+        "id": "69c97bd0-0e26-498a-89ad-d539770dd0da",
+        "serviceId": "svc-phishing",
+        "category": "Cybersecurity Services",
+        "description": "Phishing Simulation Campaign",
+        "oem": "",
+        "coverage": "",
+        "sac": "998313",
+        "quantity": 1,
+        "unit": "Campaign",
+        "termYears": 0,
+        "unitPrice": 85000,
+        "productCost": 0,
+        "otcCost": 0,
+        "supportCost": 0,
+        "taxPercent": 18,
+        "amount": 85000,
+        "taxAmount": 15300,
+        "lineTotal": 100300
+      }
+    ],
+    "subtotal": 385000,
+    "taxTotal": 69300,
+    "total": 454300,
+    "milestones": [
+      {
+        "id": "7ec884ed-c727-46ec-8563-ff84d9e2a314",
+        "name": "Training Delivery",
+        "percent": 100,
+        "taxableAmount": 385000,
+        "dueDate": "2026-09-29",
+        "taxAmount": 69300,
+        "amount": 454300
+      }
+    ],
+    "status": "Submitted",
+    "tracking": [
+      {
+        "status": "Submitted",
+        "note": "Customer PO received and submitted",
+        "at": "2026-09-12T09:30:00.000Z"
+      },
+      {
+        "status": "Sales Order",
+        "note": "SO-2026-0003 created and confirmed",
+        "at": "2026-09-13T10:30:00.000Z"
+      },
+      {
+        "status": "Proforma Invoice",
+        "note": "PI-2026-0012 for Training Delivery (100%) raised",
+        "at": "2026-09-29T11:30:00.000Z"
+      },
+      {
+        "status": "Proforma Invoice",
+        "note": "PI-2026-0012 sent to Evergreen Pharma",
+        "at": "2026-09-30T12:30:00.000Z"
+      },
+      {
+        "status": "Payment",
+        "note": "RCPT-2026-0011: ₹4,54,300.00 received against PI-2026-0012 (Training Delivery)",
+        "at": "2026-10-13T13:30:00.000Z"
+      },
+      {
+        "status": "Sales Invoice",
+        "note": "INV-2026-0010 for Training Delivery (100%) issued",
+        "at": "2026-10-14T14:30:00.000Z"
+      },
+      {
+        "status": "Completed",
+        "note": "SO-2026-0003 closed – all billing milestones completed",
+        "at": "2026-10-14T15:30:00.000Z"
+      }
+    ],
+    "createdAt": "2026-09-12T09:30:00.000Z",
+    "updatedAt": "2026-09-12T09:30:00.000Z"
+  },
+  {
+    "id": "acb702b0-b5fb-481e-9563-6d688502d0d4",
+    "code": "PO-2026-0004",
+    "customerId": "c-northbridge",
+    "customerName": "Northbridge Finance Ltd",
+    "customerPoNumber": "NBF/ISG/PO/2231",
+    "engagementName": "Annual VAPT FY 2026-27 – Web, Mobile, API & Network",
+    "engagementType": "One-time Project",
+    "subject": "",
+    "references": "",
+    "customerContact": "",
+    "pricingMode": "rate",
+    "milestoneBasis": "percent",
+    "poDate": "2026-10-15",
+    "validityDate": "2027-01-13",
+    "startDate": "2026-10-18",
+    "deliveryDate": "2026-12-17",
+    "currency": "INR",
+    "paymentTermId": "pt-vapt",
+    "paymentTermName": "Assessment · 50% Kick-off · 30% Draft Report · 20% Retest & Final Report",
+    "creditDays": 15,
+    "terms": "Fees are fixed for the PO validity. GST @18% extra. Out-of-scope work billed on man-day rates. Reports are confidential to the client. Disputes subject to Pune jurisdiction.",
+    "notes": "Testing window: weekends only. Retest within 30 days of the fix confirmation.",
+    "attachment": null,
+    "items": [
+      {
+        "id": "abbc6893-c206-4715-9db9-5e7b28a2f6ea",
+        "serviceId": "svc-vapt-web",
+        "category": "Cybersecurity Services",
+        "description": "Web Application VAPT",
+        "oem": "",
+        "coverage": "",
+        "sac": "998313",
+        "quantity": 3,
+        "unit": "Application",
+        "termYears": 0,
+        "unitPrice": 140000,
+        "productCost": 0,
+        "otcCost": 0,
+        "supportCost": 0,
+        "taxPercent": 18,
+        "amount": 420000,
+        "taxAmount": 75600,
+        "lineTotal": 495600
+      },
+      {
+        "id": "2311ca16-8c22-4d8c-8c66-94e0d223b334",
+        "serviceId": "svc-vapt-mobile",
+        "category": "Cybersecurity Services",
+        "description": "Mobile Application VAPT (Android / iOS)",
+        "oem": "",
+        "coverage": "",
+        "sac": "998313",
+        "quantity": 1,
+        "unit": "Application",
+        "termYears": 0,
+        "unitPrice": 160000,
+        "productCost": 0,
+        "otcCost": 0,
+        "supportCost": 0,
+        "taxPercent": 18,
+        "amount": 160000,
+        "taxAmount": 28800,
+        "lineTotal": 188800
+      },
+      {
+        "id": "39e03422-4298-4872-8eda-5554e875b944",
+        "serviceId": "svc-vapt-api",
+        "category": "Cybersecurity Services",
+        "description": "API Security Testing",
+        "oem": "",
+        "coverage": "",
+        "sac": "998313",
+        "quantity": 2,
+        "unit": "Application",
+        "termYears": 0,
+        "unitPrice": 90000,
+        "productCost": 0,
+        "otcCost": 0,
+        "supportCost": 0,
+        "taxPercent": 18,
+        "amount": 180000,
+        "taxAmount": 32400,
+        "lineTotal": 212400
+      },
+      {
+        "id": "0b46c296-7ae5-44e4-96b0-b3e55280c7cc",
+        "serviceId": "svc-vapt-network",
+        "category": "Cybersecurity Services",
+        "description": "Network VAPT (External & Internal)",
+        "oem": "",
+        "coverage": "",
+        "sac": "998313",
+        "quantity": 120,
+        "unit": "IP / Host",
+        "termYears": 0,
+        "unitPrice": 1500,
+        "productCost": 0,
+        "otcCost": 0,
+        "supportCost": 0,
+        "taxPercent": 18,
+        "amount": 180000,
+        "taxAmount": 32400,
+        "lineTotal": 212400
+      }
+    ],
+    "subtotal": 940000,
+    "taxTotal": 169200,
+    "total": 1109200,
+    "milestones": [
+      {
+        "id": "8658014a-8652-43b1-9405-5000d2d873d2",
+        "name": "Kick-off & Scoping",
+        "percent": 50,
+        "taxableAmount": 470000,
+        "dueDate": "2026-10-18",
+        "taxAmount": 84600,
+        "amount": 554600
+      },
+      {
+        "id": "c93ea9c0-7acf-428d-b36c-04f398d096d5",
+        "name": "Draft Report Delivery",
+        "percent": 30,
+        "taxableAmount": 282000,
+        "dueDate": "2026-11-08",
+        "taxAmount": 50760,
+        "amount": 332760
+      },
+      {
+        "id": "ef70f646-a1e3-4a4c-9172-3fed5915c3ed",
+        "name": "Retest & Final Report",
+        "percent": 20,
+        "taxableAmount": 188000,
+        "dueDate": "2026-12-02",
+        "taxAmount": 33840,
+        "amount": 221840
+      }
+    ],
+    "status": "Submitted",
+    "tracking": [
+      {
+        "status": "Submitted",
+        "note": "Customer PO received and submitted",
+        "at": "2026-10-15T09:30:00.000Z"
+      },
+      {
+        "status": "Sales Order",
+        "note": "SO-2026-0004 created and confirmed",
+        "at": "2026-10-16T10:30:00.000Z"
+      },
+      {
+        "status": "Proforma Invoice",
+        "note": "PI-2026-0013 for Kick-off & Scoping (50%) raised",
+        "at": "2026-10-18T11:30:00.000Z"
+      },
+      {
+        "status": "Proforma Invoice",
+        "note": "PI-2026-0013 sent to Northbridge Finance Ltd",
+        "at": "2026-10-19T12:30:00.000Z"
+      },
+      {
+        "status": "Payment",
+        "note": "RCPT-2026-0012: ₹5,54,600.00 received against PI-2026-0013 (Kick-off & Scoping)",
+        "at": "2026-10-27T13:30:00.000Z"
+      },
+      {
+        "status": "Sales Invoice",
+        "note": "INV-2026-0011 for Kick-off & Scoping (50%) issued",
+        "at": "2026-10-28T14:30:00.000Z"
+      },
+      {
+        "status": "Proforma Invoice",
+        "note": "PI-2026-0014 for Draft Report Delivery (30%) raised",
+        "at": "2026-11-10T15:30:00.000Z"
+      },
+      {
+        "status": "Proforma Invoice",
+        "note": "PI-2026-0014 sent to Northbridge Finance Ltd",
+        "at": "2026-11-11T16:30:00.000Z"
+      },
+      {
+        "status": "Payment",
+        "note": "RCPT-2026-0013: ₹1,50,000.00 received against PI-2026-0014 (Draft Report Delivery)",
+        "at": "2026-11-26T17:30:00.000Z"
+      }
+    ],
+    "createdAt": "2026-10-15T09:30:00.000Z",
+    "updatedAt": "2026-10-15T09:30:00.000Z"
+  },
+  {
+    "id": "f7c63003-ecba-4106-8cfd-ca01eb84e06d",
+    "code": "PO-2026-0005",
+    "customerId": "c-cloudnest",
+    "customerName": "CloudNest Software Pvt Ltd",
+    "customerPoNumber": "CN-PO-1048",
+    "engagementName": "SOC 2 Type II Readiness & AWS Security Review",
+    "engagementType": "One-time Project",
+    "subject": "",
+    "references": "",
+    "customerContact": "",
+    "pricingMode": "rate",
+    "milestoneBasis": "percent",
+    "poDate": "2026-11-18",
+    "validityDate": "2027-02-16",
+    "startDate": "2026-11-21",
+    "deliveryDate": "2027-02-19",
+    "currency": "INR",
+    "paymentTermId": "pt-50-50",
+    "paymentTermName": "50% Advance · 50% on Completion",
+    "creditDays": 15,
+    "terms": "Fees are fixed for the PO validity. GST @18% extra. Out-of-scope work billed on man-day rates. Reports are confidential to the client. Disputes subject to Pune jurisdiction.",
+    "notes": "",
+    "attachment": null,
+    "items": [
+      {
+        "id": "28d8a1ce-47c5-4ba4-a918-35abc51fb149",
+        "serviceId": "svc-soc2",
+        "category": "Governance, Risk & Compliance",
+        "description": "SOC 2 Readiness & Audit Support",
+        "oem": "",
+        "coverage": "",
+        "sac": "998313",
+        "quantity": 1,
+        "unit": "Project",
+        "termYears": 0,
+        "unitPrice": 650000,
+        "productCost": 0,
+        "otcCost": 0,
+        "supportCost": 0,
+        "taxPercent": 18,
+        "amount": 650000,
+        "taxAmount": 117000,
+        "lineTotal": 767000
+      },
+      {
+        "id": "175da45f-fd25-4008-99b2-c1c050565c79",
+        "serviceId": "svc-policy",
+        "category": "Governance, Risk & Compliance",
+        "description": "Policy Development & Lifecycle Management",
+        "oem": "",
+        "coverage": "",
+        "sac": "998313",
+        "quantity": 1,
+        "unit": "Project",
+        "termYears": 0,
+        "unitPrice": 120000,
+        "productCost": 0,
+        "otcCost": 0,
+        "supportCost": 0,
+        "taxPercent": 18,
+        "amount": 120000,
+        "taxAmount": 21600,
+        "lineTotal": 141600
+      },
+      {
+        "id": "e1f84f3e-2625-4f66-a53b-4e6cd9fb6574",
+        "serviceId": "svc-cloud-review",
+        "category": "Cloud Security",
+        "description": "AWS / Azure / GCP Security Review",
+        "oem": "",
+        "coverage": "",
+        "sac": "998313",
+        "quantity": 1,
+        "unit": "Project",
+        "termYears": 0,
+        "unitPrice": 220000,
+        "productCost": 0,
+        "otcCost": 0,
+        "supportCost": 0,
+        "taxPercent": 18,
+        "amount": 220000,
+        "taxAmount": 39600,
+        "lineTotal": 259600
+      }
+    ],
+    "subtotal": 990000,
+    "taxTotal": 178200,
+    "total": 1168200,
+    "milestones": [
+      {
+        "id": "8c7bcccb-aa4e-463a-ba74-9c74b91d18fa",
+        "name": "Advance on Kick-off",
+        "percent": 50,
+        "taxableAmount": 495000,
+        "dueDate": "2026-11-21",
+        "taxAmount": 89100,
+        "amount": 584100
+      },
+      {
+        "id": "c65b74a9-4bdb-4264-8096-35a654057ce5",
+        "name": "On Completion & Sign-off",
+        "percent": 50,
+        "taxableAmount": 495000,
+        "dueDate": "2027-01-05",
+        "taxAmount": 89100,
+        "amount": 584100
+      }
+    ],
+    "status": "Submitted",
+    "tracking": [
+      {
+        "status": "Submitted",
+        "note": "Customer PO received and submitted",
+        "at": "2026-11-18T09:30:00.000Z"
+      },
+      {
+        "status": "Sales Order",
+        "note": "SO-2026-0005 created and confirmed",
+        "at": "2026-11-19T10:30:00.000Z"
+      },
+      {
+        "status": "Proforma Invoice",
+        "note": "PI-2026-0015 for Advance on Kick-off (50%) raised",
+        "at": "2026-11-20T11:30:00.000Z"
+      },
+      {
+        "status": "Proforma Invoice",
+        "note": "PI-2026-0015 sent to CloudNest Software Pvt Ltd",
+        "at": "2026-11-21T12:30:00.000Z"
+      },
+      {
+        "status": "Payment",
+        "note": "RCPT-2026-0014: ₹5,84,100.00 received against PI-2026-0015 (Advance on Kick-off)",
+        "at": "2026-11-28T13:30:00.000Z"
+      }
+    ],
+    "createdAt": "2026-11-18T09:30:00.000Z",
+    "updatedAt": "2026-11-18T09:30:00.000Z"
+  },
+  {
+    "id": "ad000a27-b20c-4d73-b0dd-18b566709b62",
+    "code": "PO-2026-0006",
+    "customerId": "c-medicore",
+    "customerName": "MediCore Hospitals",
+    "customerPoNumber": "MCH/IT/PO/3320",
+    "engagementName": "SOC-as-a-Service 24x7 with EDR Management (12 months)",
+    "engagementType": "Managed Service (Recurring)",
+    "subject": "",
+    "references": "",
+    "customerContact": "",
+    "pricingMode": "rate",
+    "milestoneBasis": "percent",
+    "poDate": "2026-12-02",
+    "validityDate": "2027-03-02",
+    "startDate": "2026-12-03",
+    "deliveryDate": "2027-11-28",
+    "currency": "INR",
+    "paymentTermId": "pt-quarterly",
+    "paymentTermName": "Managed Service · Quarterly in Advance (12 months)",
+    "creditDays": 15,
+    "terms": "Fees are fixed for the PO validity. GST @18% extra. Out-of-scope work billed on man-day rates. Reports are confidential to the client. Disputes subject to Pune jurisdiction.",
+    "notes": "Service start after log-source onboarding. Monthly SOC report and quarterly service review.",
+    "attachment": null,
+    "items": [
+      {
+        "id": "7d00a763-e598-4dc1-8f09-52bc1836f9be",
+        "serviceId": "svc-soc",
+        "category": "Managed Security Services",
+        "description": "SOC Monitoring Service (24x7)",
+        "oem": "",
+        "coverage": "",
+        "sac": "998316",
+        "quantity": 12,
+        "unit": "Month",
+        "termYears": 0,
+        "unitPrice": 275000,
+        "productCost": 0,
+        "otcCost": 0,
+        "supportCost": 0,
+        "taxPercent": 18,
+        "amount": 3300000,
+        "taxAmount": 594000,
+        "lineTotal": 3894000
+      },
+      {
+        "id": "c4d67ff4-8a4c-499f-b124-cce603f30ddd",
+        "serviceId": "svc-edr",
+        "category": "Managed Security Services",
+        "description": "EDR / XDR Management – 400 endpoints × 12 months",
+        "oem": "",
+        "coverage": "",
+        "sac": "998316",
+        "quantity": 4800,
+        "unit": "Endpoint",
+        "termYears": 0,
+        "unitPrice": 350,
+        "productCost": 0,
+        "otcCost": 0,
+        "supportCost": 0,
+        "taxPercent": 18,
+        "amount": 1680000,
+        "taxAmount": 302400,
+        "lineTotal": 1982400
+      }
+    ],
+    "subtotal": 4980000,
+    "taxTotal": 896400,
+    "total": 5876400,
+    "milestones": [
+      {
+        "id": "32ec89a5-7158-4b8e-bf2a-9dd006dfbb6a",
+        "name": "Q1 Service Fee",
+        "percent": 25,
+        "taxableAmount": 1245000,
+        "dueDate": "2026-12-03",
+        "taxAmount": 224100,
+        "amount": 1469100
+      },
+      {
+        "id": "c3a794a6-8124-43e0-91aa-a8e64bcfa32d",
+        "name": "Q2 Service Fee",
+        "percent": 25,
+        "taxableAmount": 1245000,
+        "dueDate": "2027-03-04",
+        "taxAmount": 224100,
+        "amount": 1469100
+      },
+      {
+        "id": "06f5adb6-b6c1-4471-9601-47d6b0a3fa11",
+        "name": "Q3 Service Fee",
+        "percent": 25,
+        "taxableAmount": 1245000,
+        "dueDate": "2027-06-03",
+        "taxAmount": 224100,
+        "amount": 1469100
+      },
+      {
+        "id": "45714252-0176-480d-8a0d-38e703f01c55",
+        "name": "Q4 Service Fee",
+        "percent": 25,
+        "taxableAmount": 1245000,
+        "dueDate": "2027-09-02",
+        "taxAmount": 224100,
+        "amount": 1469100
+      }
+    ],
+    "status": "Submitted",
+    "tracking": [
+      {
+        "status": "Submitted",
+        "note": "Customer PO received and submitted",
+        "at": "2026-12-02T09:30:00.000Z"
+      },
+      {
+        "status": "Sales Order",
+        "note": "SO-2026-0006 created and confirmed",
+        "at": "2026-12-03T10:30:00.000Z"
+      }
+    ],
+    "createdAt": "2026-12-02T09:30:00.000Z",
+    "updatedAt": "2026-12-02T09:30:00.000Z"
+  },
+  {
+    "id": "f5f806ab-5a73-45c9-9e55-32856c2bc61b",
+    "code": "PO-2026-0007",
+    "customerId": "c-kestrel",
+    "customerName": "Kestrel Auto Components",
+    "customerPoNumber": "KAC/PUR/26/1102",
+    "engagementName": "TISAX Compliance & OT / ICS Security Assessment",
+    "engagementType": "One-time Project",
+    "subject": "",
+    "references": "",
+    "customerContact": "",
+    "pricingMode": "rate",
+    "milestoneBasis": "percent",
+    "poDate": "2026-11-26",
+    "validityDate": "2027-02-24",
+    "startDate": "2026-11-26",
+    "deliveryDate": "2027-04-25",
+    "currency": "INR",
+    "paymentTermId": "pt-cert",
+    "paymentTermName": "Certification · 30% Gap Assessment · 40% Implementation · 30% Audit",
+    "creditDays": 30,
+    "terms": "Fees are fixed for the PO validity. GST @18% extra. Out-of-scope work billed on man-day rates. Reports are confidential to the client. Disputes subject to Pune jurisdiction.",
+    "notes": "",
+    "attachment": null,
+    "items": [
+      {
+        "id": "6b8b2fa3-0e4e-4afd-af54-53ec0f5b5b77",
+        "serviceId": "svc-tisax",
+        "category": "Industry-Specific Solutions",
+        "description": "TISAX Compliance",
+        "oem": "",
+        "coverage": "",
+        "sac": "998313",
+        "quantity": 1,
+        "unit": "Project",
+        "termYears": 0,
+        "unitPrice": 950000,
+        "productCost": 0,
+        "otcCost": 0,
+        "supportCost": 0,
+        "taxPercent": 18,
+        "amount": 950000,
+        "taxAmount": 171000,
+        "lineTotal": 1121000
+      },
+      {
+        "id": "ea601f06-2633-423f-8f42-55a19ba64efb",
+        "serviceId": "svc-ot",
+        "category": "Industry-Specific Solutions",
+        "description": "OT / ICS & SCADA Security Assessment",
+        "oem": "",
+        "coverage": "",
+        "sac": "998313",
+        "quantity": 1,
+        "unit": "Project",
+        "termYears": 0,
+        "unitPrice": 380000,
+        "productCost": 0,
+        "otcCost": 0,
+        "supportCost": 0,
+        "taxPercent": 18,
+        "amount": 380000,
+        "taxAmount": 68400,
+        "lineTotal": 448400
+      }
+    ],
+    "subtotal": 1330000,
+    "taxTotal": 239400,
+    "total": 1569400,
+    "milestones": [
+      {
+        "id": "c6d25a12-2aaf-4a78-8df9-80acf4e3a8c8",
+        "name": "Gap Assessment",
+        "percent": 30,
+        "taxableAmount": 399000,
+        "dueDate": "2026-12-11",
+        "taxAmount": 71820,
+        "amount": 470820
+      },
+      {
+        "id": "2d2138b1-e58d-41a2-8388-948af40cfde2",
+        "name": "Implementation & Documentation",
+        "percent": 40,
+        "taxableAmount": 532000,
+        "dueDate": "2027-02-09",
+        "taxAmount": 95760,
+        "amount": 627760
+      },
+      {
+        "id": "67a992bb-70a8-414a-8515-0be43beb19f5",
+        "name": "Certification Audit Support",
+        "percent": 30,
+        "taxableAmount": 399000,
+        "dueDate": "2027-03-26",
+        "taxAmount": 71820,
+        "amount": 470820
+      }
+    ],
+    "status": "Submitted",
+    "tracking": [
+      {
+        "status": "Submitted",
+        "note": "Customer PO received and submitted",
+        "at": "2026-11-26T09:30:00.000Z"
+      },
+      {
+        "status": "Sales Order",
+        "note": "SO-2026-0007 created and confirmed",
+        "at": "2026-11-27T10:30:00.000Z"
+      },
+      {
+        "status": "Proforma Invoice",
+        "note": "PI-2026-0016 for Gap Assessment (30%) raised",
+        "at": "2026-12-10T11:30:00.000Z"
+      }
+    ],
+    "createdAt": "2026-11-26T09:30:00.000Z",
+    "updatedAt": "2026-11-26T09:30:00.000Z"
+  },
+  {
+    "id": "9715f3ad-65b9-4c65-91d3-ce6f671e8cc0",
+    "code": "PO-2026-0008",
+    "customerId": "c-evergreen",
+    "customerName": "Evergreen Pharma",
+    "customerPoNumber": "EVG/LEGAL/26/0097",
+    "engagementName": "DPDP Act Readiness & DPO-as-a-Service",
+    "engagementType": "One-time Project",
+    "subject": "",
+    "references": "",
+    "customerContact": "",
+    "pricingMode": "rate",
+    "milestoneBasis": "percent",
+    "poDate": "2026-12-10",
+    "validityDate": "2027-03-10",
+    "startDate": "2026-12-13",
+    "deliveryDate": "2027-06-11",
+    "currency": "INR",
+    "paymentTermId": "pt-50-50",
+    "paymentTermName": "50% Advance · 50% on Completion",
+    "creditDays": 15,
+    "terms": "Fees are fixed for the PO validity. GST @18% extra. Out-of-scope work billed on man-day rates. Reports are confidential to the client. Disputes subject to Pune jurisdiction.",
+    "notes": "",
+    "attachment": null,
+    "items": [
+      {
+        "id": "da88faa5-cec3-45cc-b791-3d2dea0daadb",
+        "serviceId": "svc-dpdp-gap",
+        "category": "DPDP Act & Privacy",
+        "description": "DPDP Readiness & Gap Assessment",
+        "oem": "",
+        "coverage": "",
+        "sac": "998313",
+        "quantity": 1,
+        "unit": "Project",
+        "termYears": 0,
+        "unitPrice": 350000,
+        "productCost": 0,
+        "otcCost": 0,
+        "supportCost": 0,
+        "taxPercent": 18,
+        "amount": 350000,
+        "taxAmount": 63000,
+        "lineTotal": 413000
+      },
+      {
+        "id": "ea3a7610-43b6-4879-88f0-e71499ac4d4b",
+        "serviceId": "svc-dpdp-impl",
+        "category": "DPDP Act & Privacy",
+        "description": "DPDP Implementation (Consent, Rights, Breach Process)",
+        "oem": "",
+        "coverage": "",
+        "sac": "998313",
+        "quantity": 1,
+        "unit": "Project",
+        "termYears": 0,
+        "unitPrice": 480000,
+        "productCost": 0,
+        "otcCost": 0,
+        "supportCost": 0,
+        "taxPercent": 18,
+        "amount": 480000,
+        "taxAmount": 86400,
+        "lineTotal": 566400
+      },
+      {
+        "id": "a7629355-cc0d-4c0c-b2f9-a331131bbd8e",
+        "serviceId": "svc-dpo",
+        "category": "DPDP Act & Privacy",
+        "description": "DPO-as-a-Service (DPDP aligned)",
+        "oem": "",
+        "coverage": "",
+        "sac": "998313",
+        "quantity": 6,
+        "unit": "Month",
+        "termYears": 0,
+        "unitPrice": 45000,
+        "productCost": 0,
+        "otcCost": 0,
+        "supportCost": 0,
+        "taxPercent": 18,
+        "amount": 270000,
+        "taxAmount": 48600,
+        "lineTotal": 318600
+      }
+    ],
+    "subtotal": 1100000,
+    "taxTotal": 198000,
+    "total": 1298000,
+    "milestones": [
+      {
+        "id": "2f74ba0f-0cd3-4d95-8e62-cd471e0fe558",
+        "name": "Advance on Kick-off",
+        "percent": 50,
+        "taxableAmount": 550000,
+        "dueDate": "2026-12-13",
+        "taxAmount": 99000,
+        "amount": 649000
+      },
+      {
+        "id": "0c1583b1-cf13-4b81-9539-2a85e83c8eaf",
+        "name": "On Completion & Sign-off",
+        "percent": 50,
+        "taxableAmount": 550000,
+        "dueDate": "2027-01-27",
+        "taxAmount": 99000,
+        "amount": 649000
+      }
+    ],
+    "status": "Submitted",
+    "tracking": [
+      {
+        "status": "Submitted",
+        "note": "Customer PO received and submitted",
+        "at": "2026-12-10T09:30:00.000Z"
+      }
+    ],
+    "createdAt": "2026-12-10T09:30:00.000Z",
+    "updatedAt": "2026-12-10T09:30:00.000Z"
+  },
+  {
+    "id": "f3a5b6ac-4171-46d9-ab6c-bfa63d0c8446",
+    "code": "PO-2026-0009",
+    "customerId": "c-vistara",
+    "customerName": "Vistara Telelink Ltd",
+    "customerPoNumber": "VTL/SEC/PO/7812",
+    "engagementName": "Virtual CISO Retainer (12 months)",
+    "engagementType": "Retainer / Advisory",
+    "subject": "",
+    "references": "",
+    "customerContact": "",
+    "pricingMode": "rate",
+    "milestoneBasis": "percent",
+    "poDate": "2026-12-14",
+    "validityDate": "2027-03-14",
+    "startDate": "2026-12-17",
+    "deliveryDate": "2027-12-12",
+    "currency": "INR",
+    "paymentTermId": "pt-monthly",
+    "paymentTermName": "Retainer · Monthly in Advance (12 months)",
+    "creditDays": 10,
+    "terms": "Fees are fixed for the PO validity. GST @18% extra. Out-of-scope work billed on man-day rates. Reports are confidential to the client. Disputes subject to Pune jurisdiction.",
+    "notes": "",
+    "attachment": null,
+    "items": [
+      {
+        "id": "dc307508-7323-4a87-9f31-8546ef7b1f0a",
+        "serviceId": "svc-vciso",
+        "category": "Governance, Risk & Compliance",
+        "description": "Virtual CISO (vCISO)",
+        "oem": "",
+        "coverage": "",
+        "sac": "998313",
+        "quantity": 12,
+        "unit": "Month",
+        "termYears": 0,
+        "unitPrice": 175000,
+        "productCost": 0,
+        "otcCost": 0,
+        "supportCost": 0,
+        "taxPercent": 18,
+        "amount": 2100000,
+        "taxAmount": 378000,
+        "lineTotal": 2478000
+      }
+    ],
+    "subtotal": 2100000,
+    "taxTotal": 378000,
+    "total": 2478000,
+    "milestones": [
+      {
+        "id": "c6fbdd55-8614-470f-b77f-6da15ce402c2",
+        "name": "Month 1",
+        "percent": 8.33,
+        "taxableAmount": 174930,
+        "dueDate": "2026-12-17",
+        "taxAmount": 31487.4,
+        "amount": 206417.4
+      },
+      {
+        "id": "3b17fbe7-da1b-4f62-988a-74672da3ba4e",
+        "name": "Month 2",
+        "percent": 8.33,
+        "taxableAmount": 174930,
+        "dueDate": "2027-01-16",
+        "taxAmount": 31487.4,
+        "amount": 206417.4
+      },
+      {
+        "id": "3b15bb0b-ef11-4d4e-a64d-647b91eba54f",
+        "name": "Month 3",
+        "percent": 8.33,
+        "taxableAmount": 174930,
+        "dueDate": "2027-02-15",
+        "taxAmount": 31487.4,
+        "amount": 206417.4
+      },
+      {
+        "id": "85d606c2-f99b-4f78-a9dc-46ceacf8041c",
+        "name": "Month 4",
+        "percent": 8.33,
+        "taxableAmount": 174930,
+        "dueDate": "2027-03-17",
+        "taxAmount": 31487.4,
+        "amount": 206417.4
+      },
+      {
+        "id": "31e09d27-5ba9-4114-88e8-eb4a9c000ddb",
+        "name": "Month 5",
+        "percent": 8.33,
+        "taxableAmount": 174930,
+        "dueDate": "2027-04-16",
+        "taxAmount": 31487.4,
+        "amount": 206417.4
+      },
+      {
+        "id": "be6f12f6-28c9-4bb5-9dec-f51069f4b05e",
+        "name": "Month 6",
+        "percent": 8.33,
+        "taxableAmount": 174930,
+        "dueDate": "2027-05-16",
+        "taxAmount": 31487.4,
+        "amount": 206417.4
+      },
+      {
+        "id": "81c560bb-a7df-4a47-93de-25b672cb594a",
+        "name": "Month 7",
+        "percent": 8.33,
+        "taxableAmount": 174930,
+        "dueDate": "2027-06-15",
+        "taxAmount": 31487.4,
+        "amount": 206417.4
+      },
+      {
+        "id": "49ed3919-d489-4a5f-8257-50f93dde849d",
+        "name": "Month 8",
+        "percent": 8.33,
+        "taxableAmount": 174930,
+        "dueDate": "2027-07-15",
+        "taxAmount": 31487.4,
+        "amount": 206417.4
+      },
+      {
+        "id": "7046e5a4-e70d-4449-b1da-5227db5bca96",
+        "name": "Month 9",
+        "percent": 8.33,
+        "taxableAmount": 174930,
+        "dueDate": "2027-08-14",
+        "taxAmount": 31487.4,
+        "amount": 206417.4
+      },
+      {
+        "id": "eb775b8c-b537-4de9-b394-8b42df02977d",
+        "name": "Month 10",
+        "percent": 8.33,
+        "taxableAmount": 174930,
+        "dueDate": "2027-09-13",
+        "taxAmount": 31487.4,
+        "amount": 206417.4
+      },
+      {
+        "id": "a7e09a29-51e9-473c-8f93-a123d9ad05a7",
+        "name": "Month 11",
+        "percent": 8.33,
+        "taxableAmount": 174930,
+        "dueDate": "2027-10-13",
+        "taxAmount": 31487.4,
+        "amount": 206417.4
+      },
+      {
+        "id": "c2e1f4da-81f8-434d-a31c-c49e67d23a3b",
+        "name": "Month 12",
+        "percent": 8.37,
+        "taxableAmount": 175770,
+        "dueDate": "2027-11-12",
+        "taxAmount": 31638.6,
+        "amount": 207408.6
+      }
+    ],
+    "status": "Cancelled",
+    "tracking": [
+      {
+        "status": "Draft",
+        "note": "Customer PO saved as draft",
+        "at": "2026-12-14T09:30:00.000Z"
+      },
+      {
+        "status": "Cancelled",
+        "note": "Cancelled by user",
+        "at": "2026-12-16T09:39:40.999Z"
+      }
+    ],
+    "createdAt": "2026-12-14T09:30:00.000Z",
+    "updatedAt": "2026-12-16T09:39:41.001Z"
+  },
+  {
+    "id": "b10365ee-2875-4d96-890b-9397c8419f82",
+    "code": "PO-2026-0010",
+    "customerId": "c-cloudnest",
+    "customerName": "CloudNest Software Pvt Ltd",
+    "customerPoNumber": "CN-PO-1061",
+    "engagementName": "Red Team Exercise – Production Environment",
+    "engagementType": "One-time Project",
+    "subject": "",
+    "references": "",
+    "customerContact": "",
+    "pricingMode": "rate",
+    "milestoneBasis": "percent",
+    "poDate": "2026-11-06",
+    "validityDate": "2027-02-04",
+    "startDate": "2026-11-09",
+    "deliveryDate": "2027-01-08",
+    "currency": "INR",
+    "paymentTermId": "pt-vapt",
+    "paymentTermName": "Assessment · 50% Kick-off · 30% Draft Report · 20% Retest & Final Report",
+    "creditDays": 15,
+    "terms": "Fees are fixed for the PO validity. GST @18% extra. Out-of-scope work billed on man-day rates. Reports are confidential to the client. Disputes subject to Pune jurisdiction.",
+    "notes": "",
+    "attachment": null,
+    "items": [
+      {
+        "id": "0deff12e-5b6e-473a-bb39-cace3d6fc379",
+        "serviceId": "svc-redteam",
+        "category": "Cybersecurity Services",
+        "description": "Red Team Exercise",
+        "oem": "",
+        "coverage": "",
+        "sac": "998313",
+        "quantity": 1,
+        "unit": "Project",
+        "termYears": 0,
+        "unitPrice": 750000,
+        "productCost": 0,
+        "otcCost": 0,
+        "supportCost": 0,
+        "taxPercent": 18,
+        "amount": 750000,
+        "taxAmount": 135000,
+        "lineTotal": 885000
+      }
+    ],
+    "subtotal": 750000,
+    "taxTotal": 135000,
+    "total": 885000,
+    "milestones": [
+      {
+        "id": "6087d4c5-b492-48cb-807b-5b61b943ea73",
+        "name": "Kick-off & Scoping",
+        "percent": 50,
+        "taxableAmount": 375000,
+        "dueDate": "2026-11-09",
+        "taxAmount": 67500,
+        "amount": 442500
+      },
+      {
+        "id": "d00dcd2d-d511-4797-a5d2-76044e2e35c1",
+        "name": "Draft Report Delivery",
+        "percent": 30,
+        "taxableAmount": 225000,
+        "dueDate": "2026-11-30",
+        "taxAmount": 40500,
+        "amount": 265500
+      },
+      {
+        "id": "13f4b091-4119-4023-9cc9-80c9ec362bdc",
+        "name": "Retest & Final Report",
+        "percent": 20,
+        "taxableAmount": 150000,
+        "dueDate": "2026-12-24",
+        "taxAmount": 27000,
+        "amount": 177000
+      }
+    ],
+    "status": "Cancelled",
+    "tracking": [
+      {
+        "status": "Submitted",
+        "note": "Customer PO received and submitted",
+        "at": "2026-11-06T09:30:00.000Z"
+      },
+      {
+        "status": "Cancelled",
+        "note": "Customer postponed the exercise to the next financial year",
+        "at": "2026-11-06T10:30:00.000Z"
+      }
+    ],
+    "createdAt": "2026-11-06T09:30:00.000Z",
+    "updatedAt": "2026-11-06T09:30:00.000Z"
+  }
+]
