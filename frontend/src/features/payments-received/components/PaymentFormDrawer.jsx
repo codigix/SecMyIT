@@ -147,7 +147,7 @@ export default function PaymentFormDrawer({ receipt, presetPiId, busy, onSave, o
                   error={errors.bankAccountId}
                   onChange={(e) => setField('bankAccountId', e.target.value)}
                   placeholder="Select account credited"
-                  options={(banks.data || []).map((b) => ({ value: b.id, label: `${b.bankName} · ${b.accountMasked}` }))}
+                  options={(banks.data || []).filter((b) => b.status !== 'Inactive').map((b) => ({ value: b.id, label: `${b.bankName} · ${b.accountMasked}` }))}
                 />
                 <TextInput
                   label="Transaction Reference Number"

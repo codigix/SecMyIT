@@ -42,7 +42,7 @@ export default function BillPaymentModal({ bill, busy, onSave, onClose }) {
           required={!cash}
           disabled={cash}
           placeholder={cash ? 'Not needed for cash' : 'Select bank account'}
-          options={(banks.data || []).map((b) => ({ value: b.id, label: `${b.bankName} · ${b.accountMasked}` }))}
+          options={(banks.data || []).filter((b) => b.status !== 'Inactive').map((b) => ({ value: b.id, label: `${b.bankName} · ${b.accountMasked}` }))}
           {...field('bankAccountId')}
         />
         <TextInput label="Transaction Ref. / Cheque No." required={!cash} span={2} placeholder="UTR / NEFT / cheque number" {...field('referenceNo')} />
